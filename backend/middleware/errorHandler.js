@@ -18,11 +18,12 @@ function errorHandler(error, request, response, next) {
   } else if (error.type === 'entity.too.large') {
     statusCode = 413;
     message = 'Request body is too large';
-  } else if (typeof error.code === 'string' && error.code.startsWith('SQLITE_CONSTRAINT')) {
-    statusCode = error.code === 'SQLITE_CONSTRAINT_CHECK' ? 400 : 409;
-    message = statusCode === 400
-      ? 'Request violates data requirements'
-      : 'A conflicting record already exists';
+  } else if (error.code === '23505' || error.code === '23503') {
+    statusCode = 409;
+    message = 'A conflicting record already exists';
+  } else if (['23502', '23514', '22P02', '22001'].includes(error.code)) {
+    statusCode = 400;
+    message = 'Request violates data requirements';
   }
 
   if (statusCode >= 500) {

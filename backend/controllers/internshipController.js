@@ -8,54 +8,67 @@ function toInternship(row) {
     domain: row.domain,
     mode: row.mode,
     location: row.location,
-    skills: JSON.parse(row.skills),
+    skills: Array.isArray(row.skills) ? row.skills : JSON.parse(row.skills),
     openings: row.openings,
     duration_weeks: row.duration_weeks,
     applications_open: Boolean(row.applications_open)
   };
 }
 
-function listInternships(request, response, next) {
+function toSafeCount(value) {
+  const count = Number(value);
+  if (!Number.isSafeInteger(count) || count < 0) {
+    throw new Error('Database returned an invalid internship count');
+  }
+  return count;
+}
+
+async function listInternships(request, response, next) {
   try {
     const { page, limit, search, domain, mode } = request.validatedQuery;
     const conditions = [];
     const parameters = [];
+    const bind = value => {
+      parameters.push(value);
+      return `$${parameters.length}`;
+    };
 
     if (search) {
-      const term = `%${search.toLowerCase()}%`;
+      const searchParameter = bind(`%${search.toLowerCase()}%`);
       conditions.push(`(
-        lower(title) LIKE ? OR
-        lower(domain) LIKE ? OR
-        lower(mode) LIKE ? OR
-        lower(coalesce(location, '')) LIKE ? OR
-        lower(skills) LIKE ?
+        lower(title) LIKE ${searchParameter} OR
+        lower(domain) LIKE ${searchParameter} OR
+        lower(mode) LIKE ${searchParameter} OR
+        lower(coalesce(location, '')) LIKE ${searchParameter} OR
+        lower(skills::text) LIKE ${searchParameter}
       )`);
-      parameters.push(term, term, term, term, term);
     }
     if (domain) {
-      conditions.push('lower(domain) = lower(?)');
-      parameters.push(domain);
+      conditions.push(`lower(domain) = lower(${bind(domain)})`);
     }
     if (mode) {
-      conditions.push('mode = ?');
-      parameters.push(mode);
+      conditions.push(`mode = ${bind(mode)}`);
     }
 
     const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
-    const totalRecords = database.prepare(
-      `SELECT COUNT(*) AS count FROM internships ${where}`
-    ).get(...parameters).count;
-    const rows = database.prepare(`
+    const totalResult = await database.query(
+      `SELECT COUNT(*) AS count FROM internships ${where}`,
+      parameters
+    );
+    const totalRecords = toSafeCount(totalResult.rows[0].count);
+    const limitParameter = bind(limit);
+    const offsetParameter = bind((page - 1) * limit);
+    const rows = await database.query(`
       SELECT id, title, domain, mode, location, skills, openings, duration_weeks, applications_open
       FROM internships
       ${where}
       ORDER BY id
-      LIMIT ? OFFSET ?
-    `).all(...parameters, limit, (page - 1) * limit);
+      LIMIT ${limitParameter} OFFSET ${offsetParameter}
+    `, parameters);
 
     response.json({
       status: 'success',
-      data: rows.map(toInternship),
+      data: rows.rows.map(toInternship),
       pagination: {
         currentPage: page,
         limit,
@@ -68,13 +81,14 @@ function listInternships(request, response, next) {
   }
 }
 
-function getInternship(request, response, next) {
+async function getInternship(request, response, next) {
   try {
-    const row = database.prepare(`
+    const result = await database.query(`
       SELECT id, title, domain, mode, location, skills, openings, duration_weeks, applications_open
       FROM internships
-      WHERE id = ?
-    `).get(request.params.id);
+      WHERE id = $1
+    `, [request.params.id]);
+    const row = result.rows[0];
     if (!row) {
       throw createHttpError(404, 'Internship not found');
     }
@@ -84,75 +98,95 @@ function getInternship(request, response, next) {
   }
 }
 
-function createInternship(request, response, next) {
+async function createInternship(request, response, next) {
   try {
     const internship = request.validatedInternship;
-    const existing = database.prepare('SELECT id FROM internships WHERE id = ?').get(internship.id);
-    if (existing) {
+    const existing = await database.query(
+      'SELECT id FROM internships WHERE id = $1',
+      [internship.id]
+    );
+    if (existing.rowCount) {
       throw createHttpError(409, 'Internship ID already exists');
     }
 
-    database.prepare(`
+    const inserted = await database.query(`
       INSERT INTO internships
         (id, title, domain, mode, location, skills, openings, duration_weeks, applications_open)
-      VALUES
-        (@id, @title, @domain, @mode, @location, @skills, @openings, @duration_weeks, @applications_open)
-    `).run({
-      ...internship,
-      skills: JSON.stringify(internship.skills)
-    });
+      VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, $8, $9)
+      RETURNING id, title, domain, mode, location, skills, openings, duration_weeks, applications_open
+    `, [
+      internship.id,
+      internship.title,
+      internship.domain,
+      internship.mode,
+      internship.location,
+      JSON.stringify(internship.skills),
+      internship.openings,
+      internship.duration_weeks,
+      internship.applications_open
+    ]);
 
-    const row = database.prepare(`
-      SELECT id, title, domain, mode, location, skills, openings, duration_weeks, applications_open
-      FROM internships WHERE id = ?
-    `).get(internship.id);
-    response.status(201).json({ status: 'success', data: toInternship(row), pagination: null });
+    response.status(201).json({
+      status: 'success',
+      data: toInternship(inserted.rows[0]),
+      pagination: null
+    });
   } catch (error) {
     next(error);
   }
 }
 
-function updateInternship(request, response, next) {
+async function updateInternship(request, response, next) {
   try {
     const internship = request.validatedInternship;
-    const existing = database.prepare('SELECT * FROM internships WHERE id = ?').get(request.params.id);
+    const existingResult = await database.query(
+      'SELECT * FROM internships WHERE id = $1',
+      [request.params.id]
+    );
+    const existing = existingResult.rows[0];
     if (!existing) {
       throw createHttpError(404, 'Internship not found');
     }
 
-    database.prepare(`
+    const updated = await database.query(`
       UPDATE internships
-      SET title = @title,
-          domain = @domain,
-          mode = @mode,
-          location = @location,
-          skills = @skills,
-          openings = @openings,
-          duration_weeks = @duration_weeks,
-          applications_open = @applications_open
-      WHERE id = @id
-    `).run({
-      ...internship,
-      applications_open: internship.applicationsOpenProvided
+      SET title = $1,
+          domain = $2,
+          mode = $3,
+          location = $4,
+          skills = $5::jsonb,
+          openings = $6,
+          duration_weeks = $7,
+          applications_open = $8
+      WHERE id = $9
+      RETURNING id, title, domain, mode, location, skills, openings, duration_weeks, applications_open
+    `, [
+      internship.title,
+      internship.domain,
+      internship.mode,
+      internship.location,
+      JSON.stringify(internship.skills),
+      internship.openings,
+      internship.duration_weeks,
+      internship.applicationsOpenProvided
         ? internship.applications_open
         : existing.applications_open,
-      skills: JSON.stringify(internship.skills)
-    });
+      request.params.id
+    ]);
 
-    const updated = database.prepare(`
-      SELECT id, title, domain, mode, location, skills, openings, duration_weeks, applications_open
-      FROM internships WHERE id = ?
-    `).get(request.params.id);
-    response.json({ status: 'success', data: toInternship(updated), pagination: null });
+    response.json({ status: 'success', data: toInternship(updated.rows[0]), pagination: null });
   } catch (error) {
     next(error);
   }
 }
 
-function deleteInternship(request, response, next) {
+async function deleteInternship(request, response, next) {
   try {
-    const result = database.prepare('DELETE FROM internships WHERE id = ?').run(request.params.id);
-    if (!result.changes) {
+    const result = await database.query(
+      'DELETE FROM internships WHERE id = $1',
+      [request.params.id]
+    );
+    if (!result.rowCount) {
       throw createHttpError(404, 'Internship not found');
     }
     response.json({

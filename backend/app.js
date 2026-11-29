@@ -28,7 +28,7 @@ app.use(express.json({ limit: '32kb' }));
 app.get('/api/health', (request, response) => {
   response.json({
     status: 'success',
-    data: { service: 'internhub-api', database: 'sqlite' },
+    data: { service: 'internhub-api', database: 'postgresql' },
     pagination: null
   });
 });

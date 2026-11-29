@@ -1,14 +1,15 @@
 const database = require('../database/connection');
 const { createHttpError } = require('../middleware/errorHandler');
 
-function createApplication(request, response, next) {
+async function createApplication(request, response, next) {
   try {
     const application = request.validatedApplication;
-    const internship = database.prepare(`
+    const internshipResult = await database.query(`
       SELECT id, applications_open
       FROM internships
-      WHERE id = ?
-    `).get(application.internship_id);
+      WHERE id = $1
+    `, [application.internship_id]);
+    const internship = internshipResult.rows[0];
 
     if (!internship) {
       throw createHttpError(404, 'Internship not found');
@@ -17,15 +18,15 @@ function createApplication(request, response, next) {
       throw createHttpError(409, 'Applications are closed for this internship');
     }
 
-    const duplicate = database.prepare(`
+    const duplicate = await database.query(`
       SELECT id FROM applications
-      WHERE internship_id = ? AND applicant_email = ?
-    `).get(application.internship_id, application.applicant_email);
-    if (duplicate) {
+      WHERE internship_id = $1 AND lower(applicant_email) = lower($2)
+    `, [application.internship_id, application.applicant_email]);
+    if (duplicate.rowCount) {
       throw createHttpError(409, 'An application already exists for this internship and email');
     }
 
-    const result = database.prepare(`
+    const created = await database.query(`
       INSERT INTO applications (
         internship_id,
         applicant_name,
@@ -36,26 +37,23 @@ function createApplication(request, response, next) {
         year_of_study,
         cover_letter
       )
-      VALUES (
-        @internship_id,
-        @applicant_name,
-        @applicant_email,
-        @applicant_phone,
-        @college_name,
-        @course_department,
-        @year_of_study,
-        @cover_letter
-      )
-    `).run(application);
-    const created = database.prepare(`
-      SELECT id, internship_id, created_at
-      FROM applications
-      WHERE id = ?
-    `).get(result.lastInsertRowid);
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+      RETURNING id, internship_id,
+        to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS') AS created_at
+    `, [
+      application.internship_id,
+      application.applicant_name,
+      application.applicant_email,
+      application.applicant_phone,
+      application.college_name,
+      application.course_department,
+      application.year_of_study,
+      application.cover_letter
+    ]);
 
     response.status(201).json({
       status: 'success',
-      data: created,
+      data: created.rows[0],
       pagination: null
     });
   } catch (error) {

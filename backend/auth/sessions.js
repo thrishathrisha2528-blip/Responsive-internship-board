@@ -23,17 +23,19 @@ function readSessionToken(request) {
 
 function setSessionCookie(response, token, maxAgeSeconds) {
   const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  const sameSite = process.env.NODE_ENV === 'production' ? 'None' : 'Lax';
   response.setHeader(
     'Set-Cookie',
-    `${sessionCookieName}=${token}; HttpOnly; SameSite=Lax; Path=/api/auth; Max-Age=${maxAgeSeconds}${secure}`
+    `${sessionCookieName}=${token}; HttpOnly; SameSite=${sameSite}; Path=/api/auth; Max-Age=${maxAgeSeconds}${secure}`
   );
 }
 
 function clearSessionCookie(response) {
   const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  const sameSite = process.env.NODE_ENV === 'production' ? 'None' : 'Lax';
   response.setHeader(
     'Set-Cookie',
-    `${sessionCookieName}=; HttpOnly; SameSite=Lax; Path=/api/auth; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT${secure}`
+    `${sessionCookieName}=; HttpOnly; SameSite=${sameSite}; Path=/api/auth; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT${secure}`
   );
 }
 

@@ -75,12 +75,12 @@ function validateInternshipRequest({ requireId = false } = {}) {
       }
       const skills = body.skills.map(skill => validateText(skill, 'each skill', 80));
 
-      let applicationsOpen = 1;
+      let applicationsOpen = true;
       if (body.applications_open !== undefined) {
         if (body.applications_open === true || body.applications_open === 1) {
-          applicationsOpen = 1;
+          applicationsOpen = true;
         } else if (body.applications_open === false || body.applications_open === 0) {
-          applicationsOpen = 0;
+          applicationsOpen = false;
         } else {
           throw createHttpError(400, 'applications_open must be a boolean or 0/1');
         }

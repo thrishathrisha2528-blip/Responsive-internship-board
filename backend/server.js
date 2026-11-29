@@ -1,14 +1,25 @@
-const path = require('node:path');
-require('dotenv').config({ path: path.join(__dirname, '.env') });
-
 const app = require('./app');
+const pool = require('./database/connection');
+const { initializeDatabase } = require('./database/seed');
+
 const port = Number(process.env.PORT) || 3000;
 
-const server = app.listen(port, () => {
-  console.log(`InternHub API listening on http://localhost:${port}`);
-});
+async function startServer() {
+  const { inserted, total } = await initializeDatabase();
+  console.log(`Database initialized: ${inserted} internships inserted, ${total} present.`);
 
-server.on('error', error => {
-  console.error(`Unable to start InternHub API (${error.code || error.name})`);
+  const server = app.listen(port, '0.0.0.0', () => {
+    console.log(`InternHub API listening on port ${port}`);
+  });
+
+  server.on('error', error => {
+    console.error(`Unable to start InternHub API (${error.code || error.name})`);
+    process.exitCode = 1;
+  });
+}
+
+startServer().catch(error => {
+  console.error(`Unable to initialize InternHub API (${error.code || error.name})`);
   process.exitCode = 1;
+  pool.end();
 });

@@ -1,7 +1,7 @@
 const database = require('../database/connection');
 const { hashSessionToken, readSessionToken } = require('../auth/sessions');
 
-function authenticateSession(request, response, next) {
+async function authenticateSession(request, response, next) {
   try {
     const token = readSessionToken(request);
     if (!token) {
@@ -10,14 +10,15 @@ function authenticateSession(request, response, next) {
     }
 
     const tokenHash = hashSessionToken(token);
-    const session = database.prepare(`
+    const result = await database.query(`
       SELECT users.id, users.name, users.email
       FROM auth_sessions
       JOIN users ON users.id = auth_sessions.user_id
-      WHERE auth_sessions.token_hash = ? AND auth_sessions.expires_at > ?
-    `).get(tokenHash, Date.now());
+      WHERE auth_sessions.token_hash = $1 AND auth_sessions.expires_at > $2
+    `, [tokenHash, Date.now()]);
+    const session = result.rows[0];
     if (!session) {
-      database.prepare('DELETE FROM auth_sessions WHERE token_hash = ?').run(tokenHash);
+      await database.query('DELETE FROM auth_sessions WHERE token_hash = $1', [tokenHash]);
       response.status(401).json({ status: 'error', message: 'Authentication is required' });
       return;
     }

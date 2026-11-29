@@ -1,39 +1,48 @@
 const assert = require('node:assert/strict');
-const { spawnSync } = require('node:child_process');
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const { after, before, beforeEach, test } = require('node:test');
-const Database = require('better-sqlite3');
+const { after, before, beforeEach, test: nodeTest } = require('node:test');
 const express = require('express');
 const request = require('supertest');
 
-const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'internhub-api-test-'));
-const databasePath = path.join(temporaryDirectory, 'test.sqlite');
-process.env.DATABASE_PATH = databasePath;
-process.env.NODE_ENV = 'test';
-process.env.APPLICATION_RATE_LIMIT_MAX = '100';
+const testDatabaseUrl = process.env.TEST_DATABASE_URL;
+const test = testDatabaseUrl
+  ? nodeTest
+  : (name, fn) => nodeTest(name, {
+    skip: 'Set TEST_DATABASE_URL to an isolated PostgreSQL test database; tests clear its application tables.'
+  }, fn);
 
-const app = require('../app');
-const database = require('../database/connection');
-const { seedInternships } = require('../database/seed');
-const { createApplicationRouter } = require('../routes/applicationRoutes');
+let app;
+let pool;
+let initializeDatabase;
+let seedInternships;
+let createApplicationRouter;
 
-before(() => {
-  seedInternships(database);
-});
+if (testDatabaseUrl) {
+  process.env.DATABASE_URL = testDatabaseUrl;
+  process.env.NODE_ENV = 'test';
+  process.env.CORS_ORIGINS = 'http://localhost:8000';
+  process.env.APPLICATION_RATE_LIMIT_MAX = '100';
 
-beforeEach(() => {
-  database.exec('DELETE FROM auth_sessions; DELETE FROM users; DELETE FROM applications; DELETE FROM internships;');
-  seedInternships(database);
-});
+  app = require('../app');
+  pool = require('../database/connection');
+  ({ initializeDatabase, seedInternships } = require('../database/seed'));
+  ({ createApplicationRouter } = require('../routes/applicationRoutes'));
 
-after(() => {
-  if (database.open) {
-    database.close();
-  }
-  fs.rmSync(temporaryDirectory, { recursive: true, force: true });
-});
+  before(async () => {
+    await initializeDatabase();
+  });
+
+  beforeEach(async () => {
+    await pool.query(`
+      TRUNCATE TABLE auth_sessions, users, applications, internships
+      RESTART IDENTITY CASCADE
+    `);
+    await seedInternships(pool);
+  });
+
+  after(async () => {
+    await pool.end();
+  });
+}
 
 function newInternship(overrides = {}) {
   return {
@@ -42,7 +51,7 @@ function newInternship(overrides = {}) {
     domain: 'Full Stack Development',
     mode: 'Remote',
     location: 'India',
-    skills: ['Node.js', 'SQLite'],
+    skills: ['Node.js', 'PostgreSQL'],
     openings: 2,
     ...overrides
   };
@@ -88,9 +97,10 @@ test('security headers are set and configured frontend origins receive CORS acce
   assert.equal(response.headers['x-powered-by'], undefined);
   assert.equal(response.headers['access-control-allow-origin'], 'http://localhost:8000');
   assert.equal(response.headers['access-control-allow-credentials'], 'true');
+  assert.equal(response.body.data.database, 'postgresql');
 });
 
-test('registration stores a password hash and creates a persistent authenticated session', async () => {
+test('registration stores a password hash and creates an authenticated session', async () => {
   const agent = request.agent(app);
   const payload = {
     name: 'Jordan Student',
@@ -104,20 +114,30 @@ test('registration stores a password hash and creates a persistent authenticated
   });
   assert.match(registered.headers['set-cookie'][0], /HttpOnly/i);
   assert.match(registered.headers['set-cookie'][0], /SameSite=Lax/i);
-  const storedUser = database.prepare('SELECT email, password_hash FROM users WHERE id = ?').get(1);
+  const storedUserResult = await pool.query(
+    'SELECT email, password_hash FROM users WHERE id = $1',
+    [1]
+  );
+  const storedUser = storedUserResult.rows[0];
   assert.equal(storedUser.email, 'jordan@example.com');
   assert.notEqual(storedUser.password_hash, payload.password);
   assert.match(storedUser.password_hash, /^scrypt\$16384\$8\$1\$/);
+
   await request(app).post('/api/auth/register')
     .send({ ...payload, email: 'another@example.com' })
     .expect(201);
-  const secondPasswordHash = database.prepare(
-    'SELECT password_hash FROM users WHERE email = ?'
-  ).get('another@example.com').password_hash;
-  assert.notEqual(secondPasswordHash, storedUser.password_hash);
+  const secondPasswordHash = await pool.query(
+    'SELECT password_hash FROM users WHERE email = $1',
+    ['another@example.com']
+  );
+  assert.notEqual(secondPasswordHash.rows[0].password_hash, storedUser.password_hash);
+
   const rawToken = registered.headers['set-cookie'][0].match(/internhub_session=([^;]+)/)[1];
-  const storedSession = database.prepare('SELECT token_hash FROM auth_sessions WHERE user_id = ?').get(1);
-  assert.notEqual(storedSession.token_hash, rawToken);
+  const storedSession = await pool.query(
+    'SELECT token_hash FROM auth_sessions WHERE user_id = $1',
+    [1]
+  );
+  assert.notEqual(storedSession.rows[0].token_hash, rawToken);
 
   const session = await agent.get('/api/auth/me').expect(200);
   assert.deepEqual(session.body.data.user, registered.body.data.user);
@@ -136,7 +156,7 @@ test('login rejects invalid credentials and logout invalidates the session', asy
     password: 'correct-horse-battery'
   };
   await agent.post('/api/auth/register').send(credentials).expect(201);
-  database.prepare('DELETE FROM auth_sessions').run();
+  await pool.query('DELETE FROM auth_sessions');
 
   const wrongPassword = await request(app)
     .post('/api/auth/login')
@@ -158,7 +178,8 @@ test('login rejects invalid credentials and logout invalidates the session', asy
   await agent.get('/api/auth/me').expect(200);
 
   await agent.post('/api/auth/logout').expect(200);
-  assert.equal(database.prepare('SELECT COUNT(*) AS count FROM auth_sessions').get().count, 0);
+  const sessions = await pool.query('SELECT COUNT(*) AS count FROM auth_sessions');
+  assert.equal(Number(sessions.rows[0].count), 0);
   await agent.get('/api/auth/me').expect(401);
 });
 
@@ -285,7 +306,8 @@ test('DELETE /api/internships/:id removes the record and cascades applications',
 
   const deleted = await request(app).delete('/api/internships/INT-101').expect(200);
   assert.deepEqual(deleted.body.data, { id: 'INT-101' });
-  assert.equal(database.prepare('SELECT COUNT(*) AS count FROM applications').get().count, 0);
+  const applications = await pool.query('SELECT COUNT(*) AS count FROM applications');
+  assert.equal(Number(applications.rows[0].count), 0);
 
   const missing = await request(app).delete('/api/internships/INT-101').expect(404);
   assert.equal(missing.body.message, 'Internship not found');
@@ -299,10 +321,11 @@ test('POST /api/applications validates, stores, and prevents duplicate applicati
   assert.ok(created.body.data.created_at);
   assert.equal(Object.hasOwn(created.body.data, 'applicant_email'), false);
   assert.equal(Object.hasOwn(created.body.data, 'applicant_name'), false);
-  assert.deepEqual(database.prepare(`
+  const storedResult = await pool.query(`
     SELECT applicant_phone, college_name, course_department, year_of_study, cover_letter
-    FROM applications WHERE id = ?
-  `).get(created.body.data.id), {
+    FROM applications WHERE id = $1
+  `, [created.body.data.id]);
+  assert.deepEqual(storedResult.rows[0], {
     applicant_phone: payload.applicant_phone,
     college_name: payload.college_name,
     course_department: payload.course_department,
@@ -354,7 +377,10 @@ test('applications reject missing internships and closed listings', async () => 
     .expect(404);
   assert.equal(missing.body.message, 'Internship not found');
 
-  database.prepare('UPDATE internships SET applications_open = 0 WHERE id = ?').run('INT-101');
+  await pool.query(
+    'UPDATE internships SET applications_open = FALSE WHERE id = $1',
+    ['INT-101']
+  );
   const closed = await request(app)
     .post('/api/applications')
     .send(newApplication({ applicant_email: 'taylor@example.com' }))
@@ -415,59 +441,11 @@ test('application submission returns a consistent rate-limit error after the con
   });
 });
 
-test('database startup migration preserves existing application rows', () => {
-  const legacyDatabasePath = path.join(temporaryDirectory, 'legacy.sqlite');
-  const legacyDatabase = new Database(legacyDatabasePath);
-  legacyDatabase.exec(`
-    CREATE TABLE internships (
-      id TEXT PRIMARY KEY,
-      domain TEXT NOT NULL,
-      mode TEXT NOT NULL
-    );
-    CREATE TABLE applications (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      internship_id TEXT NOT NULL,
-      applicant_name TEXT NOT NULL,
-      applicant_email TEXT COLLATE NOCASE NOT NULL,
-      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      UNIQUE (internship_id, applicant_email)
-    );
-    INSERT INTO internships (id, domain, mode) VALUES ('INT-OLD', 'Engineering', 'Remote');
-    INSERT INTO applications (internship_id, applicant_name, applicant_email)
-    VALUES ('INT-OLD', 'Legacy Applicant', 'legacy@example.test');
-  `);
-  legacyDatabase.close();
+test('database initialization and internship seeding are idempotent', async () => {
+  const initialized = await initializeDatabase();
+  assert.equal(initialized.inserted, 0);
+  assert.equal(initialized.total, 5);
 
-  const migrationScript = [
-    "const db = require('./database/connection');",
-    "const columns = db.pragma('table_info(applications)').map(column => column.name);",
-    "const row = db.prepare('SELECT count(*) AS count, applicant_phone FROM applications').get();",
-    "const authTables = db.prepare(\"SELECT count(*) AS count FROM sqlite_master WHERE type = 'table' AND name IN ('users', 'auth_sessions')\").get().count;",
-    "console.log(JSON.stringify({ columns, count: row.count, phoneIsNull: row.applicant_phone === null, authTables }));",
-    'db.close();'
-  ].join('\n');
-  const migration = spawnSync(process.execPath, ['-e', migrationScript], {
-    cwd: path.join(__dirname, '..'),
-    env: { ...process.env, DATABASE_PATH: legacyDatabasePath },
-    encoding: 'utf8'
-  });
-
-  assert.equal(migration.status, 0, migration.stderr);
-  const result = JSON.parse(migration.stdout);
-  assert.equal(result.count, 1);
-  assert.equal(result.phoneIsNull, true);
-  assert.equal(result.authTables, 2);
-  assert.ok(result.columns.includes('cover_letter'));
-});
-
-test('seed command is idempotent and records persist after reopening SQLite', () => {
-  assert.equal(seedInternships(database), 0);
-  assert.equal(database.prepare('SELECT COUNT(*) AS count FROM internships').get().count, 5);
-  database.close();
-
-  const reopened = new Database(databasePath);
-  reopened.pragma('foreign_keys = ON');
-  assert.equal(reopened.prepare('SELECT COUNT(*) AS count FROM internships').get().count, 5);
-  assert.equal(reopened.prepare('SELECT title FROM internships WHERE id = ?').get('INT-101').title, 'Frontend Intern');
-  reopened.close();
+  const result = await pool.query('SELECT title FROM internships WHERE id = $1', ['INT-101']);
+  assert.equal(result.rows[0].title, 'Frontend Intern');
 });
