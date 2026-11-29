@@ -27,10 +27,41 @@ CREATE TABLE IF NOT EXISTS applications (
     CHECK (length(trim(applicant_name)) BETWEEN 2 AND 100),
   applicant_email TEXT COLLATE NOCASE NOT NULL
     CHECK (length(applicant_email) BETWEEN 3 AND 254),
+  applicant_phone TEXT
+    CHECK (applicant_phone IS NULL OR length(applicant_phone) BETWEEN 7 AND 20),
+  college_name TEXT
+    CHECK (college_name IS NULL OR length(trim(college_name)) BETWEEN 1 AND 150),
+  course_department TEXT
+    CHECK (course_department IS NULL OR length(trim(course_department)) BETWEEN 1 AND 150),
+  year_of_study INTEGER
+    CHECK (year_of_study IS NULL OR (typeof(year_of_study) = 'integer' AND year_of_study BETWEEN 1 AND 10)),
+  cover_letter TEXT
+    CHECK (cover_letter IS NULL OR length(trim(cover_letter)) BETWEEN 1 AND 3000),
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE (internship_id, applicant_email)
+);
+
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL
+    CHECK (length(trim(name)) BETWEEN 2 AND 100),
+  email TEXT COLLATE NOCASE NOT NULL UNIQUE
+    CHECK (length(trim(email)) BETWEEN 3 AND 254),
+  password_hash TEXT NOT NULL
+    CHECK (length(password_hash) BETWEEN 100 AND 200),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS auth_sessions (
+  token_hash TEXT PRIMARY KEY NOT NULL
+    CHECK (length(token_hash) = 64),
+  user_id INTEGER NOT NULL
+    REFERENCES users(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_internships_domain ON internships(domain);
 CREATE INDEX IF NOT EXISTS idx_internships_mode ON internships(mode);
 CREATE INDEX IF NOT EXISTS idx_applications_internship_id ON applications(internship_id);
+CREATE INDEX IF NOT EXISTS idx_auth_sessions_user_id ON auth_sessions(user_id);

@@ -146,7 +146,16 @@ function validateApplicationRequest(request, response, next) {
     if (!isObject(body)) {
       throw createHttpError(400, 'Request body must be a JSON object');
     }
-    const allowedFields = new Set(['internship_id', 'applicant_name', 'applicant_email']);
+    const allowedFields = new Set([
+      'internship_id',
+      'applicant_name',
+      'applicant_email',
+      'applicant_phone',
+      'college_name',
+      'course_department',
+      'year_of_study',
+      'cover_letter'
+    ]);
     rejectUnknownFields(body, allowedFields);
 
     const applicantName = validateText(body.applicant_name, 'applicant_name', 100);
@@ -157,11 +166,34 @@ function validateApplicationRequest(request, response, next) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(applicantEmail)) {
       throw createHttpError(400, 'applicant_email must be a valid email address');
     }
+    const applicantPhone = validateText(body.applicant_phone, 'applicant_phone', 20);
+    const phoneDigits = applicantPhone.replace(/\D/g, '');
+    if (!/^\+?[0-9\s().-]+$/.test(applicantPhone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+      throw createHttpError(400, 'applicant_phone must be a valid phone number');
+    }
+    const yearOfStudy = body.year_of_study;
+    if (!Number.isInteger(yearOfStudy) || yearOfStudy < 1 || yearOfStudy > 10) {
+      throw createHttpError(400, 'year_of_study must be an integer between 1 and 10');
+    }
+    const coverLetter = validateText(body.cover_letter, 'cover_letter', 3000);
+    if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(coverLetter)) {
+      throw createHttpError(400, 'cover_letter contains unsupported characters');
+    }
+    const collegeName = validateText(body.college_name, 'college_name', 150);
+    const courseDepartment = validateText(body.course_department, 'course_department', 150);
+    if (/[\u0000-\u001f\u007f]/.test(`${applicantName}${collegeName}${courseDepartment}`)) {
+      throw createHttpError(400, 'Application text fields contain unsupported characters');
+    }
 
     request.validatedApplication = {
       internship_id: validateText(body.internship_id, 'internship_id', 50),
       applicant_name: applicantName,
-      applicant_email: applicantEmail
+      applicant_email: applicantEmail,
+      applicant_phone: applicantPhone,
+      college_name: collegeName,
+      course_department: courseDepartment,
+      year_of_study: yearOfStudy,
+      cover_letter: coverLetter
     };
     next();
   } catch (error) {
@@ -169,7 +201,49 @@ function validateApplicationRequest(request, response, next) {
   }
 }
 
+function validateAuthRequest(type) {
+  const allowedFields = type === 'register'
+    ? new Set(['name', 'email', 'password'])
+    : new Set(['email', 'password']);
+
+  return (request, response, next) => {
+    try {
+      const body = request.body;
+      if (!isObject(body)) {
+        throw createHttpError(400, 'Request body must be a JSON object');
+      }
+      rejectUnknownFields(body, allowedFields);
+
+      const email = validateText(body.email, 'email', 254).toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        throw createHttpError(400, 'email must be a valid email address');
+      }
+      if (typeof body.password !== 'string' ||
+          body.password.length < 8 || body.password.length > 128 ||
+          body.password.trim().length === 0) {
+        throw createHttpError(400, 'password must contain 8 to 128 characters');
+      }
+
+      request.validatedAuth = {
+        name: type === 'register' ? validateText(body.name, 'name', 100) : undefined,
+        email,
+        password: body.password
+      };
+      if (type === 'register' && request.validatedAuth.name.length < 2) {
+        throw createHttpError(400, 'name must contain at least 2 characters');
+      }
+      if (type === 'register' && /[\u0000-\u001f\u007f]/.test(request.validatedAuth.name)) {
+        throw createHttpError(400, 'name contains unsupported characters');
+      }
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
+}
+
 module.exports = {
+  validateAuthRequest,
   validateApplicationRequest,
   validateInternshipQuery,
   validateInternshipRequest

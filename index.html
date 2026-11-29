@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>InternHub - Launch Your Elite Tech Career</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><meta content="http://localhost:3000/api" name="api-base-url"/><title>InternHub - Launch Your Elite Tech Career</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:auto;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-container-low":"#eff4ff","secondary-fixed":"#e1e0ff","on-surface":"#0b1c30","on-tertiary-container":"#069669","surface-tint":"#565e74","on-error-container":"#93000a","on-background":"#0b1c30","inverse-surface":"#213145","tertiary-container":"#002114","outline":"#76777d","surface-variant":"#d3e4fe","on-secondary":"#ffffff","on-primary-container":"#7c839b","on-secondary-container":"#fffbff","on-tertiary":"#ffffff","background":"#f8f9ff","primary":"#000000","on-primary-fixed-variant":"#3f465c","primary-fixed-dim":"#bec6e0","surface-container":"#e5eeff","secondary-fixed-dim":"#c0c1ff","on-error":"#ffffff","on-secondary-fixed":"#07006c","inverse-primary":"#bec6e0","surface-container-high":"#dce9ff","surface-container-highest":"#d3e4fe","tertiary-fixed-dim":"#68dba9","outline-variant":"#c6c6cd","surface-container-lowest":"#ffffff","on-surface-variant":"#45464d","on-primary":"#ffffff","primary-container":"#131b2e","tertiary":"#000000","error":"#ba1a1a","secondary-container":"#6063ee","surface":"#f8f9ff","on-tertiary-fixed-variant":"#005137","surface-dim":"#cbdbf5","secondary":"#4648d4","on-primary-fixed":"#131b2e","primary-fixed":"#dae2fd","on-secondary-fixed-variant":"#2f2ebe","on-tertiary-fixed":"#002114","surface-bright":"#f8f9ff","tertiary-fixed":"#85f8c4","inverse-on-surface":"#eaf1ff","error-container":"#ffdad6"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","gutter-mobile":"1rem","margin":"2rem","space-xl":"2.5rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-mobile":"1rem","space-md":"1rem","gutter":"1.5rem"},"fontFamily":{"title-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"label-xs":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"]},"fontSize":{"title-md":["16px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"700"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"label-xs":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"headline-xl":["48px",{"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"800"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-xl-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}],"label-md":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script><style>
     *, *::before, *::after { box-sizing: border-box; }
     html {
@@ -164,6 +164,9 @@
     .ih-message { min-height: 1.25rem; margin: 0; font-size: .875rem; }
     .ih-message[data-state="error"] { color: #ba1a1a; }
     .ih-message[data-state="success"] { color: #005137; }
+    .ih-field-error { color: #ba1a1a; font-size: .8rem; font-weight: 400; }
+    .ih-form [aria-invalid="true"] { border-color: #ba1a1a; }
+    .ih-submit:disabled { opacity: .6; cursor: wait; }
     .ih-detail-list { display: grid; gap: .65rem; margin: 0 0 1.25rem; }
     .ih-detail-list div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem; border-radius: .7rem; background: #eff4ff; }
     .ih-demo-note { margin: .25rem 0 0; color: #45464d; font-size: .8rem; line-height: 1.5; }
@@ -226,7 +229,7 @@
 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
 <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
 </span>
-<span class="font-label-sm text-label-sm text-secondary tracking-wide font-semibold"><span id="official-listing-total">5</span> Official EdVyro Listings</span>
+<span class="font-label-sm text-label-sm text-secondary tracking-wide font-semibold"><span id="official-listing-total">0</span> Official EdVyro Listings</span>
 <span class="material-symbols-outlined text-[14px] text-secondary">trending_up</span>
 </div>
 <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight leading-tight">
@@ -236,7 +239,7 @@
           </span>
 </h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-          Explore the five official EdVyro internship records supplied for this project. Listing details are shown only when they were included in the source data.
+          Explore official EdVyro internship records loaded from the live listings service.
         </p>
 <!-- Micro stats counter row -->
 <div class="flex flex-wrap items-center gap-space-lg pt-space-xs text-on-surface">
@@ -262,19 +265,19 @@
 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-xs text-label-xs uppercase tracking-wider">
 <span class="material-symbols-outlined text-[14px]">auto_awesome</span> Official Task Data
             </span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Local Data Set</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live API Data</span>
 </div>
 <h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight relative z-10">
             Official EdVyro Internship Records
           </h3>
 <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-space-md relative z-10">
-            Explore the five internship records provided in the EdVyro Internship Board product brief.
+            Explore internship records provided by the connected listings service.
           </p>
 <!-- Key Metrics Block -->
 <div class="grid grid-cols-2 gap-space-sm mb-space-md relative z-10">
 <div class="rounded-xl bg-surface-container-low p-3 flex flex-col">
 <span class="font-label-xs text-label-xs text-on-surface-variant uppercase">Official Records</span>
-<span class="font-headline-sm text-headline-sm font-bold text-on-tertiary-container mt-0.5"><span id="spotlight-listing-total">5</span> Internships</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-tertiary-container mt-0.5"><span id="spotlight-listing-total">0</span> Internships</span>
 </div>
 <div class="rounded-xl bg-surface-container-low p-3 flex flex-col">
 <span class="font-label-xs text-label-xs text-on-surface-variant uppercase">Work Modes</span>
@@ -355,27 +358,27 @@
 <div aria-label="Internship domains" class="flex items-center gap-space-xs overflow-x-auto pb-1 scrollbar-none">
 <button aria-pressed="true" class="filter-pill active inline-flex items-center gap-space-xs px-4 py-2.5 rounded-xl bg-secondary text-on-secondary font-label-sm text-label-sm whitespace-nowrap transition-all shadow-sm" data-filter="all" type="button">
 <span>All Domains</span>
-<span class="px-1.5 py-0.5 rounded-full bg-white/20 font-label-xs text-label-xs" data-domain-count>5</span>
+<span class="px-1.5 py-0.5 rounded-full bg-white/20 font-label-xs text-label-xs" data-domain-count>0</span>
 </button>
 <button aria-pressed="false" class="filter-pill inline-flex items-center gap-space-xs px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-all" data-filter="full-stack-development" type="button">
 <span class="material-symbols-outlined text-[16px]">code</span>
 <span>Full Stack Development</span>
-<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs" data-domain-count>2</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs" data-domain-count>0</span>
 </button>
 <button aria-pressed="false" class="filter-pill inline-flex items-center gap-space-xs px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-all" data-filter="ui-ux" type="button">
 <span class="material-symbols-outlined text-[16px]">palette</span>
 <span>UI/UX</span>
-<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs" data-domain-count>1</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs" data-domain-count>0</span>
 </button>
 <button aria-pressed="false" class="filter-pill inline-flex items-center gap-space-xs px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-all" data-filter="data-analytics" type="button">
 <span class="material-symbols-outlined text-[16px]">analytics</span>
 <span>Data Analytics</span>
-<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs" data-domain-count>1</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs" data-domain-count>0</span>
 </button>
 <button aria-pressed="false" class="filter-pill inline-flex items-center gap-space-xs px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-all" data-filter="cyber-security" type="button">
 <span class="material-symbols-outlined text-[16px]">security</span>
 <span>Cyber Security</span>
-<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs" data-domain-count>1</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-xs text-label-xs" data-domain-count>0</span>
 </button>
 </div>
 <!-- Secondary Filters & Interactivity Switches -->
@@ -420,7 +423,7 @@
 <span class="relative inline-flex rounded-full h-2 w-2 bg-on-tertiary-container"></span>
 </span>
 <span class="font-label-sm text-label-sm text-on-surface-variant">
-        Showing <strong class="text-on-surface" id="visible-count">5</strong> official local listings
+        Showing <strong class="text-on-surface" id="visible-count">0</strong> official listings
       </span>
 </div>
 <!-- Sorting Control -->
@@ -459,8 +462,8 @@
 <div class="flex items-center gap-2 p-2 rounded-xl bg-surface-container-low">
 <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">info</span>
 <div class="flex flex-col">
-<span class="font-label-sm text-label-sm font-semibold text-on-surface">Five provided records</span>
-<span class="font-label-xs text-label-xs text-on-surface-variant">Company and compensation were not provided.</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Connected listings service</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Records load directly from the backend API.</span>
 </div>
 </div>
 </div>
@@ -492,7 +495,7 @@
 <div class="p-space-sm rounded-xl bg-surface-container-lowest flex items-center justify-between shadow-sm">
 <div class="flex flex-col">
 <span class="font-label-xs text-label-xs text-on-surface-variant uppercase">Data Source</span>
-<span class="font-title-md text-title-md font-bold text-on-surface">Embedded local data</span>
+<span class="font-title-md text-title-md font-bold text-on-surface">Connected API</span>
 </div>
 <span class="material-symbols-outlined text-[28px] text-secondary">security</span>
 </div>
@@ -500,6 +503,7 @@
 </aside>
 <!-- RIGHT MAIN FEED: cards are generated from the local internship data below -->
 <div class="lg:col-span-8 flex flex-col gap-space-md" id="cards-feed-wrapper">
+<p class="hidden rounded-xl bg-surface-container-lowest p-space-md text-center text-on-surface-variant" id="api-loading-message" role="status" aria-live="polite">Loading internships from the listings service…</p>
 <!-- Skeleton Preview State (Hidden by default, triggered via preview buttons) -->
 <div class="hidden flex-col gap-space-md animate-pulse" id="skeleton-loader-preview">
 <div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
@@ -564,12 +568,13 @@
             </button>
 </div>
 </div>
-<div class="hidden rounded-2xl bg-surface-container-lowest p-space-lg text-center text-error" id="local-data-error" role="alert" aria-live="assertive">
-          The local EdVyro internship data failed validation. Correct the seed records before retrying.
-</div>
 <div class="hidden rounded-2xl bg-surface-container-lowest p-space-lg text-center text-error" id="demo-error-state" role="alert" aria-live="assertive">
-          Demo error state: a listings request failed. This page uses local data and did not contact a server.
+          Demo error preview: this message is not a live API error.
   <button class="ml-2 underline font-semibold text-on-surface" id="retry-demo-error" type="button">Retry demo</button>
+</div>
+<div class="hidden rounded-2xl bg-surface-container-lowest p-space-lg text-center text-error" id="api-error-state" role="alert" aria-live="assertive">
+  <p class="mb-space-md" id="api-error-message"></p>
+  <button class="px-5 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-inverse-surface font-label-md text-label-md" id="retry-api-load" type="button">Retry loading internships</button>
 </div>
 <!-- Pagination / Cohort Loader Footer -->
 <div aria-label="Internship result pages" class="flex items-center justify-between pt-space-md ih-pagination" id="internhub-pagination" role="navigation">
@@ -582,13 +587,14 @@
 </section>
 <script>
     document.addEventListener('DOMContentLoaded', function initInternHubFeatures() {
-    const internshipListings = [
-      { id: 'INT-101', title: 'Frontend Intern', domain: 'Full Stack Development', mode: 'Remote', location: 'India', skills: ['HTML', 'CSS', 'JavaScript'], openings: 3 },
-      { id: 'INT-102', title: 'API Engineering Intern', domain: 'Full Stack Development', mode: 'Hybrid', location: 'Pune', skills: ['Node.js', 'SQL', 'Testing'], openings: 2 },
-      { id: 'INT-103', title: 'UI/UX Intern', domain: 'UI/UX', mode: 'Remote', location: 'India', skills: ['Figma', 'Research', 'Accessibility'], openings: 1 },
-      { id: 'INT-104', title: 'Data Analyst Intern', domain: 'Data Analytics', mode: 'On-site', location: 'Bengaluru', skills: ['Excel', 'SQL', 'Data visualisation'], openings: 2 },
-      { id: 'INT-105', title: 'Security Operations Intern', domain: 'Cyber Security', mode: 'Remote', location: 'India', skills: ['Linux', 'Logs', 'Networking'], openings: 1 }
-    ];
+    const API_BASE_URL = (document.querySelector('meta[name="api-base-url"]')?.content || 'http://localhost:3000/api').replace(/\/+$/, '');
+    const API_REQUEST_TIMEOUT_MS = 15000;
+    let internshipListings = [];
+    let cards = [];
+    let listingById = new Map();
+    let dataIsValid = false;
+    let apiState = 'loading';
+    let apiPagination = null;
     const feed = document.getElementById('cards-feed-wrapper');
     const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
     const keywordInput = document.getElementById('keyword-search');
@@ -599,11 +605,14 @@
       const visibleCount = document.getElementById('visible-count');
       const emptyState = document.getElementById('empty-state-preview');
       const skeleton = document.getElementById('skeleton-loader-preview');
-      const localDataError = document.getElementById('local-data-error');
+      const loadingMessage = document.getElementById('api-loading-message');
+      const apiErrorState = document.getElementById('api-error-state');
+      const apiErrorMessage = document.getElementById('api-error-message');
+      const retryApiButton = document.getElementById('retry-api-load');
       const demoErrorState = document.getElementById('demo-error-state');
       const paginationControls = document.getElementById('pagination-controls');
       const pageLabel = document.getElementById('internhub-page-label');
-      const pageSize = 3;
+      const pageSize = 5;
       const modal = document.createElement('dialog');
       modal.id = 'internhub-dialog';
       modal.className = 'ih-dialog';
@@ -622,6 +631,8 @@
       let previewMode = 'normal';
       let selectedWorkMode = '';
       let searchTimer;
+      let authenticatedUser = null;
+      let profileButton = null;
 
       function htmlEscape(value) {
         return String(value).replace(/[&<>"']/g, character => ({
@@ -654,7 +665,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-space-xs" aria-label="Internship details">
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-xs text-label-xs"><span aria-hidden="true" class="material-symbols-outlined text-[14px]">work</span>${htmlEscape(listing.mode)}</span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-xs text-label-xs"><span aria-hidden="true" class="material-symbols-outlined text-[14px]">location_on</span>${htmlEscape(listing.location)}</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-xs text-label-xs"><span aria-hidden="true" class="material-symbols-outlined text-[14px]">location_on</span>${htmlEscape(listing.location || 'Location not specified')}</span>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-xs text-label-xs"><span aria-hidden="true" class="material-symbols-outlined text-[14px]">group</span>${listing.openings} openings</span>
           </div>
           <div class="flex flex-wrap items-center gap-space-xs" aria-label="Required skills">
@@ -662,7 +673,7 @@
           </div>
           <div class="flex items-center justify-between pt-space-xs">
             <div class="flex items-center gap-space-xs">
-              <button aria-label="Apply for ${htmlEscape(listing.title)} (${htmlEscape(listing.id)})" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-inverse-surface font-label-md text-label-md transition-all shadow-sm flex items-center gap-1" data-apply-listing="${htmlEscape(listing.id)}" type="button">
+              <button aria-label="Apply for ${htmlEscape(listing.title)} (${htmlEscape(listing.id)})" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-inverse-surface font-label-md text-label-md transition-all shadow-sm flex items-center gap-1" data-apply-listing="${htmlEscape(listing.id)}" ${listing.applications_open === false ? 'disabled' : ''} type="button">
                 <span>Apply Now</span><span aria-hidden="true" class="material-symbols-outlined text-[16px]">arrow_forward</span>
               </button>
             </div>
@@ -670,31 +681,149 @@
         return card;
       }
 
-      const expectedListingIds = ['INT-101', 'INT-102', 'INT-103', 'INT-104', 'INT-105'];
-      const requiredListingFields = ['id', 'title', 'domain', 'mode', 'location', 'skills', 'openings'];
-      const dataIsValid = internshipListings.length > 0 &&
-        JSON.stringify(internshipListings.map(listing => listing.id)) === JSON.stringify(expectedListingIds) &&
-        internshipListings.every(listing =>
-          JSON.stringify(Object.keys(listing).sort()) === JSON.stringify([...requiredListingFields].sort()) &&
-          listing.id && listing.title && listing.domain && ['Remote', 'Hybrid', 'On-site'].includes(listing.mode) &&
-          listing.location && Array.isArray(listing.skills) && listing.skills.every(skill => typeof skill === 'string') &&
-          Number.isInteger(listing.openings) && listing.openings > 0
-        );
-      const cards = dataIsValid ? internshipListings.map(createInternshipCard) : [];
-      const listingById = new Map(internshipListings.map(listing => [listing.id, listing]));
       const domainSlug = domain => domain.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      filterPills.forEach(pill => {
-        const badge = pill.querySelector('[data-domain-count]');
-        if (badge) {
-          const count = pill.dataset.filter === 'all'
-            ? internshipListings.length
-            : internshipListings.filter(listing => domainSlug(listing.domain) === pill.dataset.filter).length;
-          badge.textContent = String(count);
+      function isValidListing(listing) {
+        return listing !== null && typeof listing === 'object' && !Array.isArray(listing) &&
+          typeof listing.id === 'string' && listing.id.trim().length > 0 &&
+          typeof listing.title === 'string' && listing.title.trim().length > 0 &&
+          typeof listing.domain === 'string' && listing.domain.trim().length > 0 &&
+          ['Remote', 'Hybrid', 'On-site'].includes(listing.mode) &&
+          (listing.location === null || typeof listing.location === 'string') &&
+          Array.isArray(listing.skills) && listing.skills.every(skill => typeof skill === 'string') &&
+          Number.isInteger(listing.openings) && listing.openings > 0 &&
+          (listing.duration_weeks === undefined || listing.duration_weeks === null ||
+            (Number.isInteger(listing.duration_weeks) && listing.duration_weeks > 0)) &&
+          (listing.applications_open === undefined || typeof listing.applications_open === 'boolean');
+      }
+
+      async function requestApi(path, options = {}) {
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), API_REQUEST_TIMEOUT_MS);
+        try {
+          let response;
+          try {
+            response = await fetch(`${API_BASE_URL}${path}`, {
+              ...options,
+              signal: controller.signal,
+              ...(path.startsWith('/auth/') ? { credentials: 'include' } : {})
+            });
+          } catch {
+            if (controller.signal.aborted) {
+              throw new Error('The service did not respond in time. Check whether your request was received before retrying.');
+            }
+            throw new Error('Unable to connect to the service. Check your connection and try again.');
+          }
+
+          let payload;
+          try {
+            payload = await response.json();
+          } catch {
+            if (controller.signal.aborted) {
+              throw new Error('The service did not respond in time. Check whether your request was received before retrying.');
+            }
+            throw new Error('The listings service returned an invalid response. Please retry.');
+          }
+
+          if (!response.ok) {
+            if (response.status === 429) {
+              throw new Error('The service is receiving too many requests. Please wait and try again.');
+            }
+            const message = payload && payload.status === 'error' && typeof payload.message === 'string'
+              ? payload.message
+              : `The listings service request failed (${response.status}).`;
+            const error = new Error(message);
+            error.status = response.status;
+            throw error;
+          }
+          return payload;
+        } finally {
+          window.clearTimeout(timeoutId);
         }
-      });
-      document.getElementById('official-listing-total').textContent = String(internshipListings.length);
-      document.getElementById('spotlight-listing-total').textContent = String(internshipListings.length);
-      cards.forEach(card => feed.insertBefore(card, skeleton));
+      }
+
+      async function fetchAllInternships() {
+        const pageSizeFromApi = 100;
+        const records = [];
+        let expectedPagination;
+        for (let page = 1; ; page += 1) {
+          const payload = await requestApi(`/internships?page=${page}&limit=${pageSizeFromApi}`);
+          const pagination = payload && payload.pagination;
+          if (!payload || payload.status !== 'success' || !Array.isArray(payload.data) ||
+              !pagination || pagination.currentPage !== page ||
+              pagination.limit !== pageSizeFromApi ||
+              !Number.isSafeInteger(pagination.totalRecords) || pagination.totalRecords < 0 ||
+              !Number.isSafeInteger(pagination.totalPages) || pagination.totalPages < 1 ||
+              pagination.totalPages !== Math.max(1, Math.ceil(pagination.totalRecords / pageSizeFromApi)) ||
+              payload.data.length !== Math.max(0, Math.min(
+                pageSizeFromApi,
+                pagination.totalRecords - (page - 1) * pageSizeFromApi
+              )) ||
+              !payload.data.every(isValidListing)) {
+            throw new Error('The listings service returned invalid internship data. Please retry.');
+          }
+          if (!expectedPagination) expectedPagination = pagination;
+          else if (pagination.totalRecords !== expectedPagination.totalRecords ||
+              pagination.totalPages !== expectedPagination.totalPages) {
+            throw new Error('Internship listings changed while loading. Please retry.');
+          }
+          records.push(...payload.data);
+          if (page === pagination.totalPages) break;
+        }
+        if (records.length !== expectedPagination.totalRecords ||
+            new Set(records.map(listing => listing.id)).size !== records.length) {
+          throw new Error('The listings service returned incomplete or duplicate records. Please retry.');
+        }
+        return { records, pagination: expectedPagination };
+      }
+
+      function populateFilterOptions(select, values, label) {
+        const selected = select.value;
+        select.replaceChildren(new Option(label, 'all'));
+        values.forEach(value => select.add(new Option(value, value)));
+        select.value = values.includes(selected) ? selected : 'all';
+      }
+
+      function installInternships(records, pagination) {
+        cards.forEach(card => card.remove());
+        internshipListings = records;
+        cards = records.map(createInternshipCard);
+        listingById = new Map(records.map(listing => [listing.id, listing]));
+        apiPagination = pagination;
+        cards.forEach(card => feed.insertBefore(card, skeleton));
+        restoreBookmarks();
+        filterPills.forEach(pill => {
+          const badge = pill.querySelector('[data-domain-count]');
+          if (badge) {
+            const count = pill.dataset.filter === 'all'
+              ? records.length
+              : records.filter(listing => domainSlug(listing.domain) === pill.dataset.filter).length;
+            badge.textContent = String(count);
+          }
+        });
+        populateFilterOptions(domainSelect, [...new Set(records.map(listing => listing.domain))].sort(), 'All Domains');
+        populateFilterOptions(locationSelect, [...new Set(records.map(listing => listing.location).filter(Boolean))].sort(), 'All Locations');
+        document.getElementById('official-listing-total').textContent = String(records.length);
+        document.getElementById('spotlight-listing-total').textContent = String(records.length);
+        dataIsValid = true;
+      }
+
+      async function loadInternships() {
+        apiState = 'loading';
+        apiErrorMessage.textContent = '';
+        previewMode = 'normal';
+        renderListings();
+        try {
+          const result = await fetchAllInternships();
+          installInternships(result.records, result.pagination);
+          apiState = 'success';
+        } catch (error) {
+          apiState = 'error';
+          apiErrorMessage.textContent = error instanceof Error
+            ? error.message
+            : 'Unable to load internships. Please try again.';
+        }
+        renderListings();
+      }
       const notify = message => {
         toast.textContent = message;
         toast.hidden = false;
@@ -705,7 +834,17 @@
         modalBody.innerHTML = content;
         if (!modal.open) modal.showModal();
       };
-      const closeModal = () => { if (modal.open) modal.close(); };
+      const clearLoginCredentials = () => {
+        const loginForm = modalBody.querySelector('[data-auth-form="login"]');
+        if (!loginForm) return;
+        loginForm.elements.namedItem('email').value = '';
+        loginForm.elements.namedItem('password').value = '';
+      };
+      const closeModal = () => {
+        if (!modal.open) return;
+        clearLoginCredentials();
+        modal.close();
+      };
 
       modal.querySelector('.ih-dialog-close').addEventListener('click', closeModal);
       modal.addEventListener('keydown', event => {
@@ -722,7 +861,7 @@
       const statusMarkup = '<p class="ih-message" aria-live="polite"></p>';
       const formHeader = (title, description) => `<h2 id="ih-dialog-title">${title}</h2><p class="ih-demo-note">${description}</p>`;
       const field = (label, name, type, options = '') => `<label>${label}<input name="${name}" type="${type}" ${options}/></label>`;
-      const passwordField = (label, name, autocomplete) => `<label>${label}<input name="${name}" type="password" minlength="8" autocomplete="${autocomplete}" required/></label>`;
+      const passwordField = (label, name, autocomplete) => `<label>${label}<input name="${name}" type="password" minlength="8" maxlength="128" autocomplete="${autocomplete}" required/></label>`;
       const setFormMessage = (form, message, state) => {
         const status = form.querySelector('.ih-message');
         status.textContent = message;
@@ -730,21 +869,22 @@
       };
 
       function showLogin() {
-        openModal(`${formHeader('Login', 'Demo only: this page has no authentication backend. No account will be signed in.') }
-          <form class="ih-form" data-demo-form="login" novalidate>
-            ${field('Email', 'email', 'email', 'autocomplete="email" required')}
-            ${passwordField('Password', 'password', 'current-password')}
+        openModal(`${formHeader('Login', 'Sign in to your InternHub account.') }
+          <form class="ih-form" data-auth-form="login" autocomplete="off" novalidate>
+            ${field('Email', 'email', 'email', 'autocomplete="off" maxlength="254" required')}
+            ${passwordField('Password', 'password', 'new-password')}
             ${showPasswordToggle('password')}
             ${statusMarkup}
             <button class="ih-submit" type="submit">Continue</button>
           </form>`);
+        clearLoginCredentials();
       }
 
       function showSignup() {
-        openModal(`${formHeader('Create your account', 'Demo only: details are validated in this browser; no account is created or stored.') }
-          <form class="ih-form" data-demo-form="signup" novalidate>
-            ${field('Full name', 'name', 'text', 'autocomplete="name" minlength="2" required')}
-            ${field('Email', 'email', 'email', 'autocomplete="email" required')}
+        openModal(`${formHeader('Create your account', 'Create an account to continue to the internship dashboard.') }
+          <form class="ih-form" data-auth-form="register" novalidate>
+            ${field('Full name', 'name', 'text', 'autocomplete="name" minlength="2" maxlength="100" required')}
+            ${field('Email', 'email', 'email', 'autocomplete="email" maxlength="254" required')}
             ${passwordField('Password (at least 8 characters)', 'password', 'new-password')}
             ${passwordField('Confirm password', 'confirmPassword', 'new-password')}
             ${showPasswordToggle('password')}
@@ -752,6 +892,125 @@
             ${statusMarkup}
             <button class="ih-submit" type="submit">Create account</button>
           </form>`);
+      }
+
+      function showAccount() {
+        openModal(`${formHeader('Your account', `Signed in as ${htmlEscape(authenticatedUser.name)} (${htmlEscape(authenticatedUser.email)}).`) }
+          <form class="ih-form" data-auth-form="logout" novalidate>
+            ${statusMarkup}
+            <button class="ih-submit" type="submit">Log out</button>
+          </form>`);
+      }
+
+      function updateAuthControls(user) {
+        authenticatedUser = user;
+        if (!profileButton) return;
+        profileButton.setAttribute(
+          'aria-label',
+          user ? `Open account for ${user.name}` : 'Open login'
+        );
+        profileButton.title = user ? user.name : 'Log in';
+      }
+
+      async function refreshAuthenticatedUser() {
+        try {
+          const payload = await requestApi('/auth/me');
+          if (!payload || payload.status !== 'success' || !payload.data ||
+              !payload.data.user || !Number.isInteger(payload.data.user.id) ||
+              typeof payload.data.user.name !== 'string' ||
+              typeof payload.data.user.email !== 'string') {
+            throw new Error('The authentication service returned an invalid session.');
+          }
+          updateAuthControls(payload.data.user);
+        } catch (error) {
+          updateAuthControls(null);
+          if (error.status !== 401) {
+            notify(error instanceof Error ? error.message : 'Unable to verify your sign-in.');
+          }
+        }
+      }
+
+      function redirectToDashboard() {
+        window.location.hash = 'feed-container';
+        document.getElementById('feed-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function validateAuthForm(form) {
+        const values = new FormData(form);
+        const email = String(values.get('email') || '').trim();
+        const password = String(values.get('password') || '');
+        const errors = [];
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errors.push('Enter a valid email address.');
+        }
+        if (password.length < 8 || password.length > 128 || !password.trim()) {
+          errors.push('Password must contain 8 to 128 characters.');
+        }
+
+        const authType = form.dataset.authForm;
+        const name = String(values.get('name') || '').trim();
+        if (authType === 'register' && name.length < 2) {
+          errors.push('Enter your full name (at least 2 characters).');
+        }
+        if (authType === 'register' && password !== values.get('confirmPassword')) {
+          errors.push('Passwords do not match.');
+        }
+        if (errors.length) {
+          setFormMessage(form, errors[0], 'error');
+          return null;
+        }
+        return authType === 'register' ? { name, email, password } : { email, password };
+      }
+
+      async function submitAuthForm(form) {
+        const authType = form.dataset.authForm;
+        if (form.dataset.submitting === 'true') return;
+
+        const submitButton = form.querySelector('[type="submit"]');
+        form.dataset.submitting = 'true';
+        submitButton.disabled = true;
+        try {
+          if (authType === 'logout') {
+            setFormMessage(form, 'Signing out…', 'info');
+            const payload = await requestApi('/auth/logout', { method: 'POST' });
+            if (!payload || payload.status !== 'success') {
+              throw new Error('The authentication service could not end your session.');
+            }
+            updateAuthControls(null);
+            clearLoginCredentials();
+            closeModal();
+            notify('You have been logged out.');
+            return;
+          }
+
+          const credentials = validateAuthForm(form);
+          if (!credentials) return;
+          setFormMessage(form, authType === 'login' ? 'Signing in…' : 'Creating your account…', 'info');
+          const payload = await requestApi(`/auth/${authType}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(credentials)
+          });
+          if (!payload || payload.status !== 'success' || !payload.data ||
+              !payload.data.user || !Number.isInteger(payload.data.user.id) ||
+              typeof payload.data.user.name !== 'string' ||
+              typeof payload.data.user.email !== 'string') {
+            throw new Error('The authentication service returned an invalid account response.');
+          }
+          updateAuthControls(payload.data.user);
+          closeModal();
+          notify(authType === 'login'
+            ? `Welcome back, ${payload.data.user.name}. Redirecting to internships.`
+            : 'Your account was created. Welcome to InternHub.');
+          redirectToDashboard();
+        } catch (error) {
+          setFormMessage(form, error instanceof Error
+            ? error.message
+            : 'Authentication failed. Please try again.', 'error');
+        } finally {
+          form.dataset.submitting = 'false';
+          if (form.isConnected) submitButton.disabled = false;
+        }
       }
 
       function showPostForm() {
@@ -769,15 +1028,23 @@
 
       function showApplication(card) {
         const listing = listingById.get(card.dataset.listingId);
-        openModal(`${formHeader('Apply for ' + htmlEscape(listing.id), 'Demo only: your application is validated in this browser and is not sent or stored.') }
+        if (listing.applications_open === false) {
+          notify('Applications are closed for this internship.');
+          return;
+        }
+        openModal(`${formHeader('Apply for ' + htmlEscape(listing.id), 'Submit your application securely to the InternHub service.') }
           <p><strong>${htmlEscape(listing.title)}</strong></p>
-          <form class="ih-form" data-demo-form="application" novalidate>
-            ${field('Full name', 'name', 'text', 'autocomplete="name" minlength="2" required')}
-            ${field('Email', 'email', 'email', 'autocomplete="email" required')}
-            ${field('Portfolio or profile URL (optional)', 'portfolio', 'url', 'placeholder="https://"')}
-            <label>Note to the hiring team (optional)<textarea name="note" maxlength="1000"></textarea></label>
+          <form class="ih-form" data-api-form="application" novalidate>
+            <label>Full Name<input name="applicant_name" type="text" autocomplete="name" maxlength="100" required/><span class="ih-field-error" data-field-error="applicant_name"></span></label>
+            <label>Email Address<input name="applicant_email" type="email" autocomplete="email" maxlength="254" required/><span class="ih-field-error" data-field-error="applicant_email"></span></label>
+            <label>Phone Number<input name="applicant_phone" type="tel" autocomplete="tel" maxlength="20" required/><span class="ih-field-error" data-field-error="applicant_phone"></span></label>
+            <label>College Name<input name="college_name" type="text" autocomplete="organization" maxlength="150" required/><span class="ih-field-error" data-field-error="college_name"></span></label>
+            <label>Course / Department<input name="course_department" type="text" maxlength="150" required/><span class="ih-field-error" data-field-error="course_department"></span></label>
+            <label>Year of Study<select name="year_of_study" required><option value="">Select your year</option>${Array.from({ length: 10 }, (_, index) => `<option value="${index + 1}">Year ${index + 1}</option>`).join('')}</select><span class="ih-field-error" data-field-error="year_of_study"></span></label>
+            <label>Internship ID<input name="internship_id" type="text" value="${htmlEscape(listing.id)}" readonly required/><span class="ih-field-error" data-field-error="internship_id"></span></label>
+            <label>Cover Letter<textarea name="cover_letter" maxlength="3000" required></textarea><span class="ih-field-error" data-field-error="cover_letter"></span></label>
             ${statusMarkup}
-            <button class="ih-submit" type="submit">Validate application</button>
+            <button class="ih-submit" type="submit">Submit Application</button>
           </form>`);
       }
 
@@ -789,19 +1056,19 @@
             <div><dt>Internship ID</dt><dd>${htmlEscape(listing.id)}</dd></div>
             <div><dt>Domain</dt><dd>${htmlEscape(listing.domain)}</dd></div>
             <div><dt>Work mode</dt><dd>${htmlEscape(listing.mode)}</dd></div>
-            <div><dt>Location</dt><dd>${htmlEscape(listing.location)}</dd></div>
+            <div><dt>Location</dt><dd>${htmlEscape(listing.location || 'Location not specified')}</dd></div>
             <div><dt>Openings</dt><dd>${listing.openings}</dd></div>
             <div><dt>Skills</dt><dd><ul>${skills}</ul></dd></div>
           </dl>
-          <p class="ih-demo-note">This is an official EdVyro record supplied in the project brief. Applications are demo-only.</p>
-          <button class="ih-submit" type="button" data-apply-from-details>Open application form</button>`);
+          <p class="ih-demo-note">This listing is loaded from the connected internship service.</p>
+          <button class="ih-submit" type="button" data-apply-from-details ${listing.applications_open === false ? 'disabled' : ''}>Open application form</button>`);
         modal.querySelector('[data-apply-from-details]').addEventListener('click', () => showApplication(card));
       }
 
       function showCohorts() {
         const titles = internshipListings.map(listing => `${listing.id}: ${listing.title}`).join(', ');
         openModal(`<h2 id="ih-dialog-title">Internship cohort information</h2>
-          <p>Cohort membership and schedules were not included in the supplied records. This demo can show the five internship listings:</p>
+          <p>Cohort membership and schedules were not included in the supplied records. Here are the internships currently available:</p>
           <p><strong>${htmlEscape(titles)}</strong></p>
           <p class="ih-demo-note">Live cohort details require a connected listings service.</p>
           <button class="ih-submit" type="button" data-go-to-feed>Explore listings</button>`);
@@ -849,24 +1116,40 @@
       }
 
       function renderListings() {
-        localDataError.classList.toggle('hidden', dataIsValid);
-        const matching = dataIsValid ? sortListings(internshipListings.filter(listingMatches)) : [];
+        const matching = apiState === 'success' && dataIsValid
+          ? sortListings(internshipListings.filter(listingMatches))
+          : [];
         const totalPages = Math.max(1, Math.ceil(matching.length / pageSize));
         currentPage = Math.min(currentPage, totalPages);
         const orderedCards = matching.map(listing => cards.find(card => card.dataset.listingId === listing.id));
         [...orderedCards, ...cards.filter(card => !orderedCards.includes(card))].forEach(card => feed.insertBefore(card, skeleton));
         const start = (currentPage - 1) * pageSize;
         const pageCards = new Set(matching.slice(start, start + pageSize).map(listing => listing.id));
-        cards.forEach(card => card.classList.toggle('hidden', previewMode !== 'normal' || !pageCards.has(card.dataset.listingId)));
-        skeleton.classList.toggle('hidden', previewMode !== 'loading');
-        skeleton.classList.toggle('flex', previewMode === 'loading');
+        cards.forEach(card => card.classList.toggle(
+          'hidden',
+          apiState !== 'success' || previewMode !== 'normal' || !pageCards.has(card.dataset.listingId)
+        ));
+        const loading = apiState === 'loading' && previewMode === 'normal';
+        const showSkeleton = loading || previewMode === 'loading';
+        loadingMessage.classList.toggle('hidden', !loading);
+        skeleton.classList.toggle('hidden', !showSkeleton);
+        skeleton.classList.toggle('flex', showSkeleton);
+        apiErrorState.classList.toggle('hidden', apiState !== 'error');
         demoErrorState.classList.toggle('hidden', previewMode !== 'error');
         document.getElementById('btn-preview-loading').textContent = previewMode === 'loading' ? 'Hide Loading Demo' : 'Preview Loading State (Demo)';
-        const showEmptyState = dataIsValid && (previewMode === 'empty' || (previewMode === 'normal' && matching.length === 0));
+        retryApiButton.disabled = apiState === 'loading';
+        const showEmptyState = apiState === 'success' && dataIsValid &&
+          (previewMode === 'empty' || (previewMode === 'normal' && matching.length === 0));
         emptyState.classList.toggle('hidden', !showEmptyState);
         emptyState.classList.toggle('flex', showEmptyState);
         visibleCount.textContent = String(matching.length);
         pageLabel.textContent = `Page ${currentPage} of ${totalPages}`;
+        visibleCount.parentElement.lastChild.textContent =
+          ` of ${apiState === 'success' && apiPagination ? apiPagination.totalRecords : matching.length} official listings`;
+        document.getElementById('internhub-pagination').classList.toggle(
+          'hidden',
+          apiState !== 'success' || matching.length <= pageSize
+        );
         const pageButtonClass = 'px-3 py-1 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors';
         const pageButtonsMarkup = Array.from({ length: totalPages }, (_, index) => {
           const page = index + 1;
@@ -899,23 +1182,25 @@
         }
       };
 
-      cards.forEach(card => {
-        const title = card.querySelector('h2');
-        const bookmark = card.querySelector('.bookmark-button');
-        card.dataset.internhubBookmarkKey = card.dataset.listingId;
-        bookmark.setAttribute('aria-pressed', 'false');
-        try {
-          const saved = new Set(JSON.parse(localStorage.getItem('internhub-bookmarks') || '[]'));
-          if (saved.has(card.dataset.internhubBookmarkKey)) {
-            bookmark.querySelector('.material-symbols-outlined').textContent = 'bookmark';
-            bookmark.classList.add('text-secondary');
-            bookmark.setAttribute('aria-label', `Remove ${card.dataset.listingId} ${title.textContent.trim()} bookmark`);
-            bookmark.setAttribute('aria-pressed', 'true');
+      function restoreBookmarks() {
+        cards.forEach(card => {
+          const title = card.querySelector('h2');
+          const bookmark = card.querySelector('.bookmark-button');
+          card.dataset.internhubBookmarkKey = card.dataset.listingId;
+          bookmark.setAttribute('aria-pressed', 'false');
+          try {
+            const saved = new Set(JSON.parse(localStorage.getItem('internhub-bookmarks') || '[]'));
+            if (saved.has(card.dataset.internhubBookmarkKey)) {
+              bookmark.querySelector('.material-symbols-outlined').textContent = 'bookmark';
+              bookmark.classList.add('text-secondary');
+              bookmark.setAttribute('aria-label', `Remove ${card.dataset.listingId} ${title.textContent.trim()} bookmark`);
+              bookmark.setAttribute('aria-pressed', 'true');
+            }
+          } catch (error) {
+            notify('Saved bookmarks could not be loaded from browser storage.');
           }
-        } catch (error) {
-          notify('Saved bookmarks could not be loaded from browser storage.');
-        }
-      });
+        });
+      }
 
       const routeTargets = {
         home: '#home',
@@ -968,7 +1253,7 @@
             const info = {
               'privacy-policy': ['Privacy Policy', 'A privacy policy has not been configured for this front-end demo.'],
               'terms-of-service': ['Terms of Service', 'Terms of service have not been configured for this front-end demo.'],
-              security: ['Security', 'This static demo has no account, application, or employer data service connected.'],
+              security: ['Security', 'Accounts use backend authentication with scrypt password hashes and secure sessions. Internship posting remains a demo-only feature.'],
               contact: ['Contact InternHub', 'A support email address has not been configured for this demo.']
             }[path];
             showInformation(info[0], info[1]);
@@ -1010,16 +1295,20 @@
         keywordInput.focus();
         keywordInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
-      const profileButton = document.querySelector('header > div > div:last-child > div');
+      profileButton = document.querySelector('header > div > div:last-child > div');
       if (profileButton) {
         profileButton.setAttribute('role', 'button');
         profileButton.setAttribute('tabindex', '0');
-        profileButton.setAttribute('aria-label', 'Open login');
-        profileButton.addEventListener('click', showLogin);
+        updateAuthControls(null);
+        profileButton.addEventListener('click', () => {
+          if (authenticatedUser) showAccount();
+          else showLogin();
+        });
         profileButton.addEventListener('keydown', event => {
           if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
-            showLogin();
+            if (authenticatedUser) showAccount();
+            else showLogin();
           }
         });
       }
@@ -1135,7 +1424,7 @@
         previewMode = 'normal';
         currentPage = 1;
         renderListings();
-        notify('Demo retry complete: local listings restored; no server request was made.');
+        notify('Demo preview dismissed; internship data was not reloaded.');
       });
       paginationControls.addEventListener('click', event => {
         const button = event.target.closest('button');
@@ -1159,52 +1448,130 @@
           if (password) password.type = toggle.checked ? 'text' : 'password';
         });
       });
+      function validateApplicationForm(form) {
+        const values = Object.fromEntries(new FormData(form).entries());
+        const errors = {};
+        const name = String(values.applicant_name || '').trim();
+        const email = String(values.applicant_email || '').trim();
+        const phone = String(values.applicant_phone || '').trim();
+        const college = String(values.college_name || '').trim();
+        const course = String(values.course_department || '').trim();
+        const coverLetter = String(values.cover_letter || '').trim();
+        const year = Number(values.year_of_study);
+        const phoneDigits = phone.replace(/\D/g, '');
+
+        if (name.length < 2) errors.applicant_name = 'Enter your full name (at least 2 characters).';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.applicant_email = 'Enter a valid email address.';
+        if (!/^\+?[0-9\s().-]+$/.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+          errors.applicant_phone = 'Enter a valid phone number with 7 to 15 digits.';
+        }
+        if (!college) errors.college_name = 'Enter your college name.';
+        if (!course) errors.course_department = 'Enter your course or department.';
+        if (!Number.isInteger(year) || year < 1 || year > 10) errors.year_of_study = 'Select your year of study.';
+        if (!listingById.has(String(values.internship_id || ''))) errors.internship_id = 'Select a valid internship.';
+        if (!coverLetter) errors.cover_letter = 'Write a cover letter before submitting.';
+        else if (coverLetter.length > 3000) errors.cover_letter = 'Cover letter must be 3000 characters or fewer.';
+
+        Object.entries(errors).forEach(([name, message]) => {
+          const input = form.elements.namedItem(name);
+          const error = form.querySelector(`[data-field-error="${name}"]`);
+          input.setAttribute('aria-invalid', 'true');
+          error.textContent = message;
+        });
+        Object.keys(values).forEach(name => {
+          if (errors[name]) return;
+          const input = form.elements.namedItem(name);
+          const error = form.querySelector(`[data-field-error="${name}"]`);
+          if (input) input.setAttribute('aria-invalid', 'false');
+          if (error) error.textContent = '';
+        });
+
+        if (Object.keys(errors).length) {
+          form.elements.namedItem(Object.keys(errors)[0]).focus();
+          setFormMessage(form, 'Please correct the highlighted fields.', 'error');
+          return null;
+        }
+        return {
+          internship_id: String(values.internship_id).trim(),
+          applicant_name: name,
+          applicant_email: email,
+          applicant_phone: phone,
+          college_name: college,
+          course_department: course,
+          year_of_study: year,
+          cover_letter: coverLetter
+        };
+      }
+
+      async function submitApplication(form) {
+        if (form.dataset.submitting === 'true' || form.dataset.submitted === 'true') return;
+        const application = validateApplicationForm(form);
+        if (!application) return;
+
+        const submitButton = form.querySelector('[type="submit"]');
+        form.dataset.submitting = 'true';
+        submitButton.disabled = true;
+        submitButton.textContent = 'Submitting…';
+        setFormMessage(form, 'Submitting your application…', 'info');
+        try {
+          const payload = await requestApi('/applications', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(application)
+          });
+          if (!payload || payload.status !== 'success' || !payload.data ||
+              !Number.isInteger(payload.data.id) ||
+              payload.data.internship_id !== application.internship_id ||
+              typeof payload.data.created_at !== 'string') {
+            throw new Error('The service returned an invalid application response. Please contact support.');
+          }
+          form.dataset.submitted = 'true';
+          form.reset();
+          setFormMessage(form, `Application submitted successfully. Reference #${payload.data.id}.`, 'success');
+          notify(`Application submitted successfully. Reference #${payload.data.id}.`);
+          window.setTimeout(() => {
+            if (form.isConnected && modal.open) closeModal();
+          }, 1500);
+        } catch (error) {
+          setFormMessage(form, error instanceof Error
+            ? error.message
+            : 'Unable to submit your application. Please try again.', 'error');
+        } finally {
+          form.dataset.submitting = 'false';
+          if (form.isConnected) {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Submit Application';
+          }
+        }
+      }
+
       modal.addEventListener('submit', event => {
+        const authForm = event.target.closest('[data-auth-form]');
+        if (authForm) {
+          event.preventDefault();
+          submitAuthForm(authForm);
+          return;
+        }
+        const applicationForm = event.target.closest('[data-api-form="application"]');
+        if (applicationForm) {
+          event.preventDefault();
+          submitApplication(applicationForm);
+          return;
+        }
         const form = event.target.closest('[data-demo-form]');
         if (!form) return;
         event.preventDefault();
-        const data = new FormData(form);
-        const email = String(data.get('email') || '').trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          setFormMessage(form, 'Enter a valid email address.', 'error');
-          return;
-        }
-        if (form.dataset.demoForm === 'login') {
-          const password = String(data.get('password') || '');
-          if (password.length < 8) {
-            setFormMessage(form, 'Password must be at least 8 characters.', 'error');
-            return;
-          }
-          setFormMessage(form, 'Demo only: input validated locally. No account was signed in.', 'success');
-          return;
-        }
-        if (form.dataset.demoForm === 'signup') {
-          if (String(data.get('name') || '').trim().length < 2) {
-            setFormMessage(form, 'Enter your full name.', 'error');
-            return;
-          }
-          const password = String(data.get('password') || '');
-          if (password.length < 8) {
-            setFormMessage(form, 'Password must be at least 8 characters.', 'error');
-            return;
-          }
-          if (password !== data.get('confirmPassword')) {
-            setFormMessage(form, 'Passwords do not match.', 'error');
-            return;
-          }
-          setFormMessage(form, 'Demo only: details validated. No account was created or stored.', 'success');
-          return;
-        }
         if (!form.reportValidity()) {
           setFormMessage(form, 'Complete the required fields with valid values.', 'error');
           return;
         }
-        setFormMessage(form, form.dataset.demoForm === 'application'
-          ? 'Demo only: application details validated. Nothing was submitted or stored.'
-          : 'Demo only: listing details validated. Nothing was posted or stored.', 'success');
+        setFormMessage(form, 'Demo only: listing details validated. Nothing was posted or stored.', 'success');
       });
 
       renderListings();
+      document.getElementById('retry-api-load').addEventListener('click', loadInternships);
+      loadInternships();
+      refreshAuthenticatedUser();
     });
   </script>
-</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.02)] mt-auto"><div class="max-w-7xl mx-auto px-margin pt-16 pb-12"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-xl mb-12"><div class="lg:col-span-4 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-secondary to-secondary-container flex items-center justify-center text-on-secondary"><span class="material-symbols-outlined text-[20px]">mobile_code</span></div><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Intern<span class="text-secondary">Hub</span></span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">A frontend-only internship board demo using five official EdVyro records.</p><div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low w-fit"><span class="material-symbols-outlined text-on-tertiary-container text-[16px]">verified</span><span class="font-label-xs text-label-xs text-on-tertiary-container">Five Official EdVyro Records</span></div></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Explore</span><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Browse Roles</a></li><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Top Tech Hubs</a></li><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Fast-track Cohorts</a></li><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Remote Jobs</a></li></ul></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Resources</span><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Resume Guide</a></li><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Salary Calculator</a></li><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Interview Prep</a></li><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Student Perks</a></li></ul></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Legal &amp; Support</span><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-secondary transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a></li><li><a class="hover:text-secondary transition-colors" data-path="terms-of-service" href="#">Terms of Service</a></li><li><a class="hover:text-secondary transition-colors" data-path="security" href="#">Security</a></li><li><a class="hover:text-secondary transition-colors" data-path="contact" href="#">Contact Us</a></li></ul></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><a aria-label="Public Community" class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">forum</span></a><a aria-label="Code Repository" class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">terminal</span></a><a aria-label="Global Network" class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">globe</span></a></div><p class="font-label-sm text-label-sm text-on-surface-variant text-center sm:text-right">© 2025 InternHub Inc. Engineered for elite builders.</p></div></div></footer></body></html>
+</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.02)] mt-auto"><div class="max-w-7xl mx-auto px-margin pt-16 pb-12"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-xl mb-12"><div class="lg:col-span-4 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-secondary to-secondary-container flex items-center justify-center text-on-secondary"><span class="material-symbols-outlined text-[20px]">mobile_code</span></div><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Intern<span class="text-secondary">Hub</span></span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Internship listings and applications are connected to the InternHub API.</p><div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low w-fit"><span class="material-symbols-outlined text-on-tertiary-container text-[16px]">verified</span><span class="font-label-xs text-label-xs text-on-tertiary-container">Live Internship Listings</span></div></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Explore</span><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Browse Roles</a></li><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Top Tech Hubs</a></li><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Fast-track Cohorts</a></li><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Remote Jobs</a></li></ul></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Resources</span><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Resume Guide</a></li><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Salary Calculator</a></li><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Interview Prep</a></li><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Student Perks</a></li></ul></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Legal &amp; Support</span><ul class="flex flex-col gap-space-xs font-body-md text-on-surface-variant"><li><a class="hover:text-secondary transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a></li><li><a class="hover:text-secondary transition-colors" data-path="terms-of-service" href="#">Terms of Service</a></li><li><a class="hover:text-secondary transition-colors" data-path="security" href="#">Security</a></li><li><a class="hover:text-secondary transition-colors" data-path="contact" href="#">Contact Us</a></li></ul></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><a aria-label="Public Community" class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">forum</span></a><a aria-label="Code Repository" class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">terminal</span></a><a aria-label="Global Network" class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">globe</span></a></div><p class="font-label-sm text-label-sm text-on-surface-variant text-center sm:text-right">© 2025 InternHub Inc. Engineered for elite builders.</p></div></div></footer></body></html>

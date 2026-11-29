@@ -1,11 +1,28 @@
 const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
 const internshipRoutes = require('./routes/internshipRoutes');
-const applicationRoutes = require('./routes/applicationRoutes');
+const { createApplicationRouter } = require('./routes/applicationRoutes');
+const authRoutes = require('./routes/authRoutes');
 const { createHttpError, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
+const allowedOrigins = (process.env.CORS_ORIGINS ||
+  'http://localhost:8000,http://127.0.0.1:8000')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean);
 
 app.disable('x-powered-by');
+app.use(helmet());
+app.use(cors({
+  origin(origin, callback) {
+    callback(null, !origin || allowedOrigins.includes(origin));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type']
+}));
 app.use(express.json({ limit: '32kb' }));
 
 app.get('/api/health', (request, response) => {
@@ -15,8 +32,9 @@ app.get('/api/health', (request, response) => {
     pagination: null
   });
 });
+app.use('/api/auth', authRoutes);
 app.use('/api/internships', internshipRoutes);
-app.use('/api/applications', applicationRoutes);
+app.use('/api/applications', createApplicationRouter());
 app.use((request, response, next) => {
   next(createHttpError(404, 'API endpoint not found'));
 });

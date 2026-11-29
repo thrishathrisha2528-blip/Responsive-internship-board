@@ -26,13 +26,27 @@ function createApplication(request, response, next) {
     }
 
     const result = database.prepare(`
-      INSERT INTO applications (internship_id, applicant_name, applicant_email)
-      VALUES (?, ?, ?)
-    `).run(
-      application.internship_id,
-      application.applicant_name,
-      application.applicant_email
-    );
+      INSERT INTO applications (
+        internship_id,
+        applicant_name,
+        applicant_email,
+        applicant_phone,
+        college_name,
+        course_department,
+        year_of_study,
+        cover_letter
+      )
+      VALUES (
+        @internship_id,
+        @applicant_name,
+        @applicant_email,
+        @applicant_phone,
+        @college_name,
+        @course_department,
+        @year_of_study,
+        @cover_letter
+      )
+    `).run(application);
     const created = database.prepare(`
       SELECT id, internship_id, created_at
       FROM applications
