@@ -138,16 +138,19 @@
     .ih-dialog h2 { margin: 0 3rem 1.25rem 0; font-size: 1.5rem; line-height: 1.3; }
     .ih-form { clear: both; display: grid; gap: .9rem; }
     .ih-form label { display: grid; gap: .35rem; font-size: .875rem; font-weight: 600; }
+    .ih-field { display: grid; gap: .35rem; }
     .ih-form input, .ih-form select, .ih-form textarea {
       width: 100%;
       min-width: 0;
-      border: 1px solid #c6c6cd;
+      border: 1px solid #888990;
       border-radius: .65rem;
       padding: .75rem .85rem;
       color: #0b1c30;
       background: #fff;
       font: inherit;
     }
+    #keyword-search::placeholder { color: #6d6e74; opacity: 1; }
+    .text-on-tertiary-container { color: #005137 !important; }
     .ih-form textarea { min-height: 6rem; resize: vertical; }
     .ih-password-row { display: flex; align-items: center; gap: .5rem; font-size: .875rem; }
     .ih-password-row input { width: auto; }
@@ -165,6 +168,7 @@
     .ih-message[data-state="error"] { color: #ba1a1a; }
     .ih-message[data-state="success"] { color: #005137; }
     .ih-field-error { color: #ba1a1a; font-size: .8rem; font-weight: 400; }
+    .ih-field-error:empty { display: none; }
     .ih-form [aria-invalid="true"] { border-color: #ba1a1a; }
     .ih-submit:disabled { opacity: .6; cursor: wait; }
     .ih-detail-list { display: grid; gap: .65rem; margin: 0 0 1.25rem; }
@@ -267,9 +271,9 @@
             </span>
 <span class="font-label-sm text-label-sm text-on-surface-variant">Live API Data</span>
 </div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight relative z-10">
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight relative z-10">
             Official EdVyro Internship Records
-          </h3>
+          </h2>
 <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-space-md relative z-10">
             Explore internship records provided by the connected listings service.
           </p>
@@ -355,7 +359,7 @@
 <section class="w-full max-w-7xl mx-auto px-margin pb-6">
 <div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col gap-space-md">
 <!-- Domain Filter Pills -->
-<div aria-label="Internship domains" class="flex items-center gap-space-xs overflow-x-auto pb-1 scrollbar-none">
+<div aria-label="Internship domains" class="flex items-center gap-space-xs overflow-x-auto pb-1 scrollbar-none" role="group">
 <button aria-pressed="true" class="filter-pill active inline-flex items-center gap-space-xs px-4 py-2.5 rounded-xl bg-secondary text-on-secondary font-label-sm text-label-sm whitespace-nowrap transition-all shadow-sm" data-filter="all" type="button">
 <span>All Domains</span>
 <span class="px-1.5 py-0.5 rounded-full bg-white/20 font-label-xs text-label-xs" data-domain-count>0</span>
@@ -422,7 +426,7 @@
 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-on-tertiary-container opacity-75"></span>
 <span class="relative inline-flex rounded-full h-2 w-2 bg-on-tertiary-container"></span>
 </span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">
+<span class="font-label-sm text-label-sm text-on-surface-variant" role="status" aria-atomic="true">
         Showing <strong class="text-on-surface" id="visible-count">0</strong> official listings
       </span>
 </div>
@@ -444,13 +448,13 @@
 <!-- Work mode quick filters -->
 <div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
 <div class="flex items-center justify-between pb-space-xs">
-<span class="font-headline-sm text-headline-sm text-on-surface">Work Arrangement</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Work Arrangement</h2>
 <span class="font-label-xs text-label-xs uppercase tracking-wider text-secondary font-bold">Official Data</span>
 </div>
 <!-- Quick Work Style -->
 <div class="flex flex-col gap-space-xs pt-space-xs">
 <span class="font-label-xs text-label-xs uppercase text-on-surface-variant tracking-wider">Filter by mode</span>
-<div class="flex flex-wrap gap-2">
+<div aria-label="Filter by work mode" class="flex flex-wrap gap-2" role="group">
 <button aria-pressed="false" class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-xs text-label-xs hover:bg-secondary-fixed transition-colors" data-work-mode="Remote" type="button">Remote</button>
 <button aria-pressed="false" class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant font-label-xs text-label-xs hover:bg-secondary-fixed transition-colors" data-work-mode="Hybrid" type="button">Hybrid</button>
 <button aria-pressed="false" class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant font-label-xs text-label-xs hover:bg-secondary-fixed transition-colors" data-work-mode="On-site" type="button">On-site</button>
@@ -473,7 +477,7 @@
 <div class="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-secondary-fixed/40 pointer-events-none"></div>
 <div class="flex items-center gap-space-xs text-secondary mb-space-xs">
 <span class="material-symbols-outlined text-[24px]">verified</span>
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Listing Information</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Listing Information</h2>
 </div>
 <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
             Each listing below comes from the official EdVyro product-brief records supplied for this project.
@@ -553,9 +557,9 @@
 <div class="w-20 h-20 rounded-2xl bg-surface-container-low flex items-center justify-center text-secondary mb-space-md">
 <span class="material-symbols-outlined text-[44px]">search_off</span>
 </div>
-<h3 class="font-headline-md text-headline-md text-on-surface mb-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-space-xs">
             No matching internships found
-          </h3>
+          </h2>
 <p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-space-lg">
             No internships match the current search and filters. Try another title, skill, location, domain or work mode, or clear the filters.
           </p>
@@ -620,6 +624,12 @@
       modal.innerHTML = '<div class="ih-dialog-content"><button class="ih-dialog-close" type="button" aria-label="Close dialog"><span class="material-symbols-outlined">close</span></button><div id="ih-dialog-body"></div></div>';
       document.body.append(modal);
       const modalBody = modal.querySelector('#ih-dialog-body');
+      function hideDecorativeIcons(container) {
+        container.querySelectorAll('.material-symbols-outlined').forEach(icon => {
+          icon.setAttribute('aria-hidden', 'true');
+        });
+      }
+      hideDecorativeIcons(document);
       const toast = document.createElement('div');
       toast.className = 'ih-toast';
       toast.setAttribute('role', 'status');
@@ -663,12 +673,12 @@
               <span class="material-symbols-outlined text-[22px]">bookmark_border</span>
             </button>
           </div>
-          <div class="flex flex-wrap items-center gap-space-xs" aria-label="Internship details">
+          <div class="flex flex-wrap items-center gap-space-xs" aria-label="Internship details" role="group">
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-xs text-label-xs"><span aria-hidden="true" class="material-symbols-outlined text-[14px]">work</span>${htmlEscape(listing.mode)}</span>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-xs text-label-xs"><span aria-hidden="true" class="material-symbols-outlined text-[14px]">location_on</span>${htmlEscape(listing.location || 'Location not specified')}</span>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-xs text-label-xs"><span aria-hidden="true" class="material-symbols-outlined text-[14px]">group</span>${listing.openings} openings</span>
           </div>
-          <div class="flex flex-wrap items-center gap-space-xs" aria-label="Required skills">
+          <div class="flex flex-wrap items-center gap-space-xs" aria-label="Required skills" role="group">
             <span class="font-label-xs text-label-xs text-on-surface-variant uppercase">Skills:</span>${skillsMarkup}
           </div>
           <div class="flex items-center justify-between pt-space-xs">
@@ -678,6 +688,7 @@
               </button>
             </div>
           </div>`;
+        hideDecorativeIcons(card);
         return card;
       }
 
@@ -860,8 +871,8 @@
       const showPasswordToggle = id => `<label class="ih-password-row"><input type="checkbox" data-show-password="${id}"/> Show password</label>`;
       const statusMarkup = '<p class="ih-message" aria-live="polite"></p>';
       const formHeader = (title, description) => `<h2 id="ih-dialog-title">${title}</h2><p class="ih-demo-note">${description}</p>`;
-      const field = (label, name, type, options = '') => `<label>${label}<input name="${name}" type="${type}" ${options}/></label>`;
-      const passwordField = (label, name, autocomplete) => `<label>${label}<input name="${name}" type="password" minlength="8" maxlength="128" autocomplete="${autocomplete}" required/></label>`;
+      const field = (label, name, type, options = '') => `<div class="ih-field"><label>${label}<input name="${name}" type="${type}" ${options}/></label><span class="ih-field-error" data-field-error="${name}"></span></div>`;
+      const passwordField = (label, name, autocomplete) => `<div class="ih-field"><label>${label}<input name="${name}" type="password" minlength="8" maxlength="128" autocomplete="${autocomplete}" required/></label><span class="ih-field-error" data-field-error="${name}"></span></div>`;
       const setFormMessage = (form, message, state) => {
         const status = form.querySelector('.ih-message');
         status.textContent = message;
@@ -939,26 +950,48 @@
         const values = new FormData(form);
         const email = String(values.get('email') || '').trim();
         const password = String(values.get('password') || '');
-        const errors = [];
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          errors.push('Enter a valid email address.');
-        }
+        const errors = {};
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Enter a valid email address.';
         if (password.length < 8 || password.length > 128 || !password.trim()) {
-          errors.push('Password must contain 8 to 128 characters.');
+          errors.password = 'Password must contain 8 to 128 characters.';
         }
 
         const authType = form.dataset.authForm;
         const name = String(values.get('name') || '').trim();
         if (authType === 'register' && name.length < 2) {
-          errors.push('Enter your full name (at least 2 characters).');
+          errors.name = 'Enter your full name (at least 2 characters).';
         }
         if (authType === 'register' && password !== values.get('confirmPassword')) {
-          errors.push('Passwords do not match.');
+          errors.confirmPassword = 'Passwords do not match.';
         }
-        if (errors.length) {
-          setFormMessage(form, errors[0], 'error');
+        if (Object.keys(errors).length) {
+          Array.from(form.elements).forEach(input => {
+            if (!input.name) return;
+            const error = form.querySelector(`[data-field-error="${input.name}"]`);
+            if (!error) return;
+            if (errors[input.name]) {
+              error.id = `ih-error-${input.name}`;
+              error.textContent = errors[input.name];
+              input.setAttribute('aria-invalid', 'true');
+              input.setAttribute('aria-describedby', error.id);
+            } else {
+              error.textContent = '';
+              input.removeAttribute('aria-invalid');
+              input.removeAttribute('aria-describedby');
+            }
+          });
+          const firstInvalid = Object.keys(errors)[0];
+          setFormMessage(form, errors[firstInvalid], 'error');
+          form.elements.namedItem(firstInvalid).focus();
           return null;
         }
+        Array.from(form.elements).forEach(input => {
+          if (!input.name) return;
+          const error = form.querySelector(`[data-field-error="${input.name}"]`);
+          if (error) error.textContent = '';
+          input.removeAttribute('aria-invalid');
+          input.removeAttribute('aria-describedby');
+        });
         return authType === 'register' ? { name, email, password } : { email, password };
       }
 
@@ -1035,14 +1068,14 @@
         openModal(`${formHeader('Apply for ' + htmlEscape(listing.id), 'Submit your application securely to the InternHub service.') }
           <p><strong>${htmlEscape(listing.title)}</strong></p>
           <form class="ih-form" data-api-form="application" novalidate>
-            <label>Full Name<input name="applicant_name" type="text" autocomplete="name" maxlength="100" required/><span class="ih-field-error" data-field-error="applicant_name"></span></label>
-            <label>Email Address<input name="applicant_email" type="email" autocomplete="email" maxlength="254" required/><span class="ih-field-error" data-field-error="applicant_email"></span></label>
-            <label>Phone Number<input name="applicant_phone" type="tel" autocomplete="tel" maxlength="20" required/><span class="ih-field-error" data-field-error="applicant_phone"></span></label>
-            <label>College Name<input name="college_name" type="text" autocomplete="organization" maxlength="150" required/><span class="ih-field-error" data-field-error="college_name"></span></label>
-            <label>Course / Department<input name="course_department" type="text" maxlength="150" required/><span class="ih-field-error" data-field-error="course_department"></span></label>
-            <label>Year of Study<select name="year_of_study" required><option value="">Select your year</option>${Array.from({ length: 10 }, (_, index) => `<option value="${index + 1}">Year ${index + 1}</option>`).join('')}</select><span class="ih-field-error" data-field-error="year_of_study"></span></label>
-            <label>Internship ID<input name="internship_id" type="text" value="${htmlEscape(listing.id)}" readonly required/><span class="ih-field-error" data-field-error="internship_id"></span></label>
-            <label>Cover Letter<textarea name="cover_letter" maxlength="3000" required></textarea><span class="ih-field-error" data-field-error="cover_letter"></span></label>
+            <div class="ih-field"><label>Full Name<input name="applicant_name" type="text" autocomplete="name" maxlength="100" required/></label><span class="ih-field-error" data-field-error="applicant_name"></span></div>
+            <div class="ih-field"><label>Email Address<input name="applicant_email" type="email" autocomplete="email" maxlength="254" required/></label><span class="ih-field-error" data-field-error="applicant_email"></span></div>
+            <div class="ih-field"><label>Phone Number<input name="applicant_phone" type="tel" autocomplete="tel" maxlength="20" required/></label><span class="ih-field-error" data-field-error="applicant_phone"></span></div>
+            <div class="ih-field"><label>College Name<input name="college_name" type="text" autocomplete="organization" maxlength="150" required/></label><span class="ih-field-error" data-field-error="college_name"></span></div>
+            <div class="ih-field"><label>Course / Department<input name="course_department" type="text" maxlength="150" required/></label><span class="ih-field-error" data-field-error="course_department"></span></div>
+            <div class="ih-field"><label>Year of Study<select name="year_of_study" required><option value="">Select your year</option>${Array.from({ length: 10 }, (_, index) => `<option value="${index + 1}">Year ${index + 1}</option>`).join('')}</select></label><span class="ih-field-error" data-field-error="year_of_study"></span></div>
+            <div class="ih-field"><label>Internship ID<input name="internship_id" type="text" value="${htmlEscape(listing.id)}" readonly required/></label><span class="ih-field-error" data-field-error="internship_id"></span></div>
+            <div class="ih-field"><label>Cover Letter<textarea name="cover_letter" maxlength="3000" required></textarea></label><span class="ih-field-error" data-field-error="cover_letter"></span></div>
             ${statusMarkup}
             <button class="ih-submit" type="submit">Submit Application</button>
           </form>`);
@@ -1476,13 +1509,20 @@
           const input = form.elements.namedItem(name);
           const error = form.querySelector(`[data-field-error="${name}"]`);
           input.setAttribute('aria-invalid', 'true');
-          error.textContent = message;
+          if (error) {
+            error.id = `ih-error-${name}`;
+            error.textContent = message;
+            input.setAttribute('aria-describedby', error.id);
+          }
         });
         Object.keys(values).forEach(name => {
           if (errors[name]) return;
           const input = form.elements.namedItem(name);
           const error = form.querySelector(`[data-field-error="${name}"]`);
-          if (input) input.setAttribute('aria-invalid', 'false');
+          if (input) {
+            input.removeAttribute('aria-invalid');
+            input.removeAttribute('aria-describedby');
+          }
           if (error) error.textContent = '';
         });
 
