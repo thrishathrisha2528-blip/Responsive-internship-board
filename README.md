@@ -268,3 +268,33 @@ Screenshots:
 <https://thrishathrisha2528-blip.github.io/Responsive-internship-board/>
 
 This is the frontend deployment. The backend must be deployed separately, and the frontend API base URL must point to it.
+
+## Live Demo & Deployment
+
+### Frontend
+
+GitHub Pages: [https://thrishathrisha2528-blip.github.io/Responsive-internship-board/](https://thrishathrisha2528-blip.github.io/Responsive-internship-board/)
+
+### Backend API
+
+Hosted on Render: [https://internhub-api-fqoz.onrender.com](https://internhub-api-fqoz.onrender.com)
+
+### API Health Check
+
+[https://internhub-api-fqoz.onrender.com/api/health](https://internhub-api-fqoz.onrender.com/api/health)
+
+### Database
+
+PostgreSQL hosted on Supabase.
+
+The frontend communicates with the deployed Express.js REST API, which retrieves internship listings and stores application data in the PostgreSQL database.
+
+
+## Deployment Status
+
+- Frontend deployed successfully using GitHub Pages.
+- Backend deployed successfully using Render.
+- PostgreSQL database configured using Supabase.
+- Frontend and backend API integration completed.
+- CORS configuration completed.
+- All five internship listings load successfully from the deployed API.
