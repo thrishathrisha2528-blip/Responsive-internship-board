@@ -20,8 +20,15 @@ app.use(requestLogger);
 app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
-    callback(null, !origin || allowedOrigins.includes(origin));
-  },
+  console.log('Request Origin:', origin);
+  console.log('Allowed Origins:', allowedOrigins);
+
+  const isAllowed = !origin || allowedOrigins.includes(origin);
+
+  console.log('Origin Allowed:', isAllowed);
+
+  callback(null, isAllowed);
+},
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type']
