@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const pool = require('./connection');
 const withTransaction = require('./transaction');
+const logger = require('../logger');
 
 const seedRecords = [
   {
@@ -85,12 +86,23 @@ async function initializeDatabase() {
 if (require.main === module) {
   initializeDatabase()
     .then(({ inserted, total }) => {
-      console.log(`Database initialized: ${inserted} internships inserted, ${total} present.`);
+      logger.info('database.initialized', { inserted, total });
       return pool.end();
     })
-    .catch(error => {
-      console.error(`Database initialization failed (${error.code || error.name})`);
+    .catch(async error => {
+      logger.error('database.initialization.failed', {
+        errorName: error.name || 'Error',
+        errorCode: error.code
+      });
       process.exitCode = 1;
+      try {
+        await pool.end();
+      } catch (closeError) {
+        logger.error('database.pool.close_failed', {
+          errorName: closeError.name || 'Error',
+          errorCode: closeError.code
+        });
+      }
     });
 }
 

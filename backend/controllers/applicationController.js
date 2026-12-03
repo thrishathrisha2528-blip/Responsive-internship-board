@@ -1,5 +1,6 @@
 const database = require('../database/connection');
 const { createHttpError } = require('../middleware/errorHandler');
+const logger = require('../logger');
 
 async function createApplication(request, response, next) {
   try {
@@ -56,7 +57,19 @@ async function createApplication(request, response, next) {
       data: created.rows[0],
       pagination: null
     });
+    logger.info('application.submission.succeeded');
   } catch (error) {
+    const statusCode = Number.isInteger(error.statusCode) ? error.statusCode : undefined;
+    const details = {
+      statusCode,
+      errorName: error.name || 'Error',
+      errorCode: error.code
+    };
+    if (statusCode && statusCode < 500) {
+      logger.warn('application.submission.failed', details);
+    } else {
+      logger.error('application.submission.failed', details);
+    }
     next(error);
   }
 }

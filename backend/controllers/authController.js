@@ -97,6 +97,11 @@ async function login(request, response, next) {
 }
 
 function getSession(request, response) {
+  const maxAgeSeconds = Math.max(
+    1,
+    Math.ceil((request.authenticatedSessionExpiresAt - Date.now()) / 1000)
+  );
+  setSessionCookie(response, request.authenticatedSessionToken, maxAgeSeconds);
   response.json({
     status: 'success',
     data: { user: publicUser(request.authenticatedUser) }

@@ -5,8 +5,10 @@ const internshipRoutes = require('./routes/internshipRoutes');
 const { createApplicationRouter } = require('./routes/applicationRoutes');
 const authRoutes = require('./routes/authRoutes');
 const { createHttpError, errorHandler } = require('./middleware/errorHandler');
+const requestLogger = require('./middleware/requestLogger');
 
 const app = express();
+app.set('trust proxy', 1);
 const allowedOrigins = (process.env.CORS_ORIGINS ||
   'http://localhost:8000,http://127.0.0.1:8000')
   .split(',')
@@ -14,6 +16,7 @@ const allowedOrigins = (process.env.CORS_ORIGINS ||
   .filter(Boolean);
 
 app.disable('x-powered-by');
+app.use(requestLogger);
 app.use(helmet());
 app.use(cors({
   origin(origin, callback) {

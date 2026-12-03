@@ -1,3 +1,14 @@
+const logger = require('../logger');
+
+const connectionErrorCodes = new Set([
+  'ECONNREFUSED',
+  'ECONNRESET',
+  'EHOSTUNREACH',
+  'ENOTFOUND',
+  'ETIMEDOUT',
+  '28P01'
+]);
+
 function createHttpError(statusCode, message) {
   const error = new Error(message);
   error.statusCode = statusCode;
@@ -26,8 +37,21 @@ function errorHandler(error, request, response, next) {
     message = 'Request violates data requirements';
   }
 
+  if (typeof error.code === 'string' &&
+      (error.code.startsWith('08') || connectionErrorCodes.has(error.code))) {
+    logger.error('database.connection.failed', {
+      errorName: error.name || 'Error',
+      errorCode: error.code
+    });
+  }
+
   if (statusCode >= 500) {
-    console.error(`Unhandled API error (${error.name || 'Error'})`);
+    logger.error('server.unhandled_error', {
+      method: request.method,
+      route: request.route ? request.route.path : 'unmatched',
+      errorName: error.name || 'Error',
+      errorCode: error.code
+    });
   }
 
   return response.status(statusCode).json({

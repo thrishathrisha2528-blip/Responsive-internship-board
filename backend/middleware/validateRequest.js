@@ -1,4 +1,5 @@
 const { createHttpError } = require('./errorHandler');
+const logger = require('../logger');
 
 const allowedModes = new Set(['Remote', 'Hybrid', 'On-site']);
 const internshipFields = new Set([
@@ -197,6 +198,10 @@ function validateApplicationRequest(request, response, next) {
     };
     next();
   } catch (error) {
+    logger.warn('application.submission.failed', {
+      stage: 'validation',
+      statusCode: Number.isInteger(error.statusCode) ? error.statusCode : 400
+    });
     next(error);
   }
 }

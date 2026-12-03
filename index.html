@@ -643,6 +643,9 @@
       let searchTimer;
       let authenticatedUser = null;
       let profileButton = null;
+      let authState = 'loading';
+      let authRevision = 0;
+      let authInitialization = Promise.resolve('loading');
 
       function htmlEscape(value) {
         return String(value).replace(/[&<>"']/g, character => ({
@@ -716,8 +719,13 @@
             response = await fetch(`${API_BASE_URL}${path}`, {
               ...options,
               signal: controller.signal,
-              ...(path.startsWith('/auth/') ? { credentials: 'include' } : {})
+              ...(path.startsWith('/auth/') || path === '/applications'
+                ? { credentials: 'include' }
+                : {})
             });
+            if (path === '/auth/me' && response.status === 401) {
+              return null;
+            }
           } catch {
             if (controller.signal.aborted) {
               throw new Error('The service did not respond in time. Check whether your request was received before retrying.');
@@ -915,6 +923,8 @@
 
       function updateAuthControls(user) {
         authenticatedUser = user;
+        authState = user ? 'authenticated' : 'unauthenticated';
+        authRevision += 1;
         if (!profileButton) return;
         profileButton.setAttribute(
           'aria-label',
@@ -924,8 +934,14 @@
       }
 
       async function refreshAuthenticatedUser() {
+        const requestRevision = authRevision;
         try {
           const payload = await requestApi('/auth/me');
+          if (requestRevision !== authRevision) return authState;
+          if (payload === null) {
+            updateAuthControls(null);
+            return authState;
+          }
           if (!payload || payload.status !== 'success' || !payload.data ||
               !payload.data.user || !Number.isInteger(payload.data.user.id) ||
               typeof payload.data.user.name !== 'string' ||
@@ -933,11 +949,13 @@
             throw new Error('The authentication service returned an invalid session.');
           }
           updateAuthControls(payload.data.user);
+          return authState;
         } catch (error) {
+          if (requestRevision !== authRevision) return authState;
           updateAuthControls(null);
-          if (error.status !== 401) {
-            notify(error instanceof Error ? error.message : 'Unable to verify your sign-in.');
-          }
+          authState = 'error';
+          notify(error instanceof Error ? error.message : 'Unable to verify your sign-in.');
+          return authState;
         }
       }
 
@@ -1059,12 +1077,26 @@
           </form>`);
       }
 
-      function showApplication(card) {
+      function showLoginRequired() {
+        openModal(`${formHeader('Login required', 'Please log in to your account before submitting an application.')}
+          <button class="ih-submit" type="button" data-login-required>Log in to apply</button>`);
+        modal.querySelector('[data-login-required]').addEventListener('click', showLogin);
+      }
+
+      async function showApplication(card) {
         const listing = listingById.get(card.dataset.listingId);
         if (listing.applications_open === false) {
           notify('Applications are closed for this internship.');
           return;
         }
+
+        const currentAuthState = await authInitialization;
+        if (currentAuthState === 'error') return;
+        if (!authenticatedUser) {
+          showLoginRequired();
+          return;
+        }
+
         openModal(`${formHeader('Apply for ' + htmlEscape(listing.id), 'Submit your application securely to the InternHub service.') }
           <p><strong>${htmlEscape(listing.title)}</strong></p>
           <form class="ih-form" data-api-form="application" novalidate>
@@ -1573,9 +1605,14 @@
             if (form.isConnected && modal.open) closeModal();
           }, 1500);
         } catch (error) {
-          setFormMessage(form, error instanceof Error
-            ? error.message
-            : 'Unable to submit your application. Please try again.', 'error');
+          if (error.status === 401) {
+            updateAuthControls(null);
+            showLoginRequired();
+          } else {
+            setFormMessage(form, error instanceof Error
+              ? error.message
+              : 'Unable to submit your application. Please try again.', 'error');
+          }
         } finally {
           form.dataset.submitting = 'false';
           if (form.isConnected) {
@@ -1611,7 +1648,7 @@
       renderListings();
       document.getElementById('retry-api-load').addEventListener('click', loadInternships);
       loadInternships();
-      refreshAuthenticatedUser();
+      authInitialization = refreshAuthenticatedUser();
     });
   </script>
 </div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.02)] mt-auto"><div class="max-w-7xl mx-auto px-margin pt-16 pb-12"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-xl mb-12"><div class="lg:col-span-4 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-secondary to-secondary-container flex items-center justify-center text-on-secondary"><span class="material-symbols-outlined text-[20px]">mobile_code</span></div><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Intern<span class="text-secondary">Hub</span></span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Internship listings and applications are connected to the InternHub API.</p><div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low w-fit"><span class="material-symbols-outlined text-on-tertiary-container text-[16px]">verified</span><span class="font-label-xs text-label-xs text-on-tertiary-container">Live Internship Listings</span></div></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Explore</span><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Browse Roles</a></li><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Top Tech Hubs</a></li><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Fast-track Cohorts</a></li><li><a class="hover:text-secondary transition-colors" data-path="explore-internships" href="#">Remote Jobs</a></li></ul></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Resources</span><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Resume Guide</a></li><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Salary Calculator</a></li><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Interview Prep</a></li><li><a class="hover:text-secondary transition-colors" data-path="career-guide" href="#">Student Perks</a></li></ul></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><span class="font-title-md text-title-md text-on-surface">Legal &amp; Support</span><ul class="flex flex-col gap-space-xs font-body-md text-on-surface-variant"><li><a class="hover:text-secondary transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a></li><li><a class="hover:text-secondary transition-colors" data-path="terms-of-service" href="#">Terms of Service</a></li><li><a class="hover:text-secondary transition-colors" data-path="security" href="#">Security</a></li><li><a class="hover:text-secondary transition-colors" data-path="contact" href="#">Contact Us</a></li></ul></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><a aria-label="Public Community" class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">forum</span></a><a aria-label="Code Repository" class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">terminal</span></a><a aria-label="Global Network" class="w-9 h-9 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary hover:bg-secondary-fixed transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">globe</span></a></div><p class="font-label-sm text-label-sm text-on-surface-variant text-center sm:text-right">© 2025 InternHub Inc. Engineered for elite builders.</p></div></div></footer></body></html>

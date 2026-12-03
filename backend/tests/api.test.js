@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const { after, before, beforeEach, test: nodeTest } = require('node:test');
 const express = require('express');
 const request = require('supertest');
+const { createSessionToken, hashSessionToken } = require('../auth/sessions');
 
 const testDatabaseUrl = process.env.TEST_DATABASE_URL;
 const test = testDatabaseUrl
@@ -69,6 +70,27 @@ function newApplication(overrides = {}) {
     cover_letter: 'I am excited to apply and contribute to this internship.',
     ...overrides
   };
+}
+
+let applicationSessionSequence = 0;
+
+async function createApplicationSessionCookie() {
+  const user = await pool.query(`
+    INSERT INTO users (name, email, password_hash)
+    VALUES ($1, $2, $3)
+    RETURNING id
+  `, [
+    'Application Tester',
+    `application-tester-${++applicationSessionSequence}@example.com`,
+    'x'.repeat(100)
+  ]);
+  const token = createSessionToken();
+  const now = Date.now();
+  await pool.query(`
+    INSERT INTO auth_sessions (token_hash, user_id, created_at, expires_at)
+    VALUES ($1, $2, $3, $4)
+  `, [hashSessionToken(token), user.rows[0].id, now, now + 60 * 60 * 1000]);
+  return `internhub_session=${token}`;
 }
 
 test('GET /api/internships lists seeded records with pagination metadata', async () => {
@@ -141,6 +163,7 @@ test('registration stores a password hash and creates an authenticated session',
 
   const session = await agent.get('/api/auth/me').expect(200);
   assert.deepEqual(session.body.data.user, registered.body.data.user);
+  assert.ok(session.headers['set-cookie'].some(cookie => /Path=\/api\/applications;/.test(cookie)));
 
   const duplicate = await agent.post('/api/auth/register')
     .send({ ...payload, email: payload.email.toUpperCase() })
@@ -177,7 +200,9 @@ test('login rejects invalid credentials and logout invalidates the session', asy
   assert.equal(loggedIn.body.data.user.email, credentials.email);
   await agent.get('/api/auth/me').expect(200);
 
-  await agent.post('/api/auth/logout').expect(200);
+  const loggedOut = await agent.post('/api/auth/logout').expect(200);
+  assert.ok(loggedOut.headers['set-cookie'].some(cookie => /Path=\/api\/auth; Max-Age=0/.test(cookie)));
+  assert.ok(loggedOut.headers['set-cookie'].some(cookie => /Path=\/api\/applications; Max-Age=0/.test(cookie)));
   const sessions = await pool.query('SELECT COUNT(*) AS count FROM auth_sessions');
   assert.equal(Number(sessions.rows[0].count), 0);
   await agent.get('/api/auth/me').expect(401);
@@ -299,8 +324,10 @@ test('PUT /api/internships/:id updates a record and reports missing records', as
 });
 
 test('DELETE /api/internships/:id removes the record and cascades applications', async () => {
+  const cookie = await createApplicationSessionCookie();
   await request(app)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send(newApplication({ applicant_email: 'taylor@example.com' }))
     .expect(201);
 
@@ -313,9 +340,27 @@ test('DELETE /api/internships/:id removes the record and cascades applications',
   assert.equal(missing.body.message, 'Internship not found');
 });
 
+test('POST /api/applications rejects unauthenticated submissions without creating records', async () => {
+  const response = await request(app)
+    .post('/api/applications')
+    .send(newApplication())
+    .expect(401);
+  assert.deepEqual(response.body, {
+    status: 'error',
+    message: 'Authentication is required'
+  });
+  const applications = await pool.query('SELECT COUNT(*) AS count FROM applications');
+  assert.equal(Number(applications.rows[0].count), 0);
+});
+
 test('POST /api/applications validates, stores, and prevents duplicate applications', async () => {
+  const cookie = await createApplicationSessionCookie();
   const payload = newApplication();
-  const created = await request(app).post('/api/applications').send(payload).expect(201);
+  const created = await request(app)
+    .post('/api/applications')
+    .set('Cookie', cookie)
+    .send(payload)
+    .expect(201);
   assert.equal(created.body.status, 'success');
   assert.equal(created.body.data.internship_id, 'INT-101');
   assert.ok(created.body.data.created_at);
@@ -335,44 +380,52 @@ test('POST /api/applications validates, stores, and prevents duplicate applicati
 
   const duplicate = await request(app)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send({ ...payload, applicant_email: 'taylor@example.com' })
     .expect(409);
   assert.match(duplicate.body.message, /already exists/i);
 
   const invalidEmail = await request(app)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send({ ...payload, internship_id: 'INT-102', applicant_email: 'invalid' })
     .expect(400);
   assert.equal(invalidEmail.body.status, 'error');
 
   const invalidName = await request(app)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send({ ...payload, internship_id: 'INT-102', applicant_name: '' })
     .expect(400);
   assert.equal(invalidName.body.status, 'error');
 
   const invalidPhone = await request(app)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send({ ...payload, internship_id: 'INT-102', applicant_phone: '123' })
     .expect(400);
   assert.match(invalidPhone.body.message, /phone/i);
 
   const invalidYear = await request(app)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send({ ...payload, internship_id: 'INT-102', year_of_study: 0 })
     .expect(400);
   assert.match(invalidYear.body.message, /year_of_study/i);
 
   const unknownField = await request(app)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send({ ...payload, internal_flag: true })
     .expect(400);
   assert.match(unknownField.body.message, /unsupported fields/i);
 });
 
 test('applications reject missing internships and closed listings', async () => {
+  const cookie = await createApplicationSessionCookie();
   const missing = await request(app)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send(newApplication({ internship_id: 'INT-999', applicant_email: 'taylor@example.com' }))
     .expect(404);
   assert.equal(missing.body.message, 'Internship not found');
@@ -383,6 +436,7 @@ test('applications reject missing internships and closed listings', async () => 
   );
   const closed = await request(app)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send(newApplication({ applicant_email: 'taylor@example.com' }))
     .expect(409);
   assert.match(closed.body.message, /closed/i);
@@ -405,15 +459,18 @@ test('default application rate limit allows 20 submissions per IP before returni
   const limitedApp = express();
   limitedApp.use(express.json());
   limitedApp.use('/api/applications', applicationRouter);
+  const cookie = await createApplicationSessionCookie();
 
   for (let index = 0; index < 20; index += 1) {
     await request(limitedApp)
       .post('/api/applications')
+      .set('Cookie', cookie)
       .send(newApplication({ applicant_email: `limit-${index}@example.com` }))
       .expect(201);
   }
   const limited = await request(limitedApp)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send(newApplication({ applicant_email: 'limit-exceeded@example.com' }))
     .expect(429);
   assert.deepEqual(limited.body, {
@@ -426,13 +483,16 @@ test('application submission returns a consistent rate-limit error after the con
   const limitedApp = express();
   limitedApp.use(express.json());
   limitedApp.use('/api/applications', createApplicationRouter({ limit: 1, windowMs: 60_000 }));
+  const cookie = await createApplicationSessionCookie();
 
   await request(limitedApp)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send(newApplication({ applicant_email: 'limited@example.com' }))
     .expect(201);
   const limited = await request(limitedApp)
     .post('/api/applications')
+    .set('Cookie', cookie)
     .send(newApplication({ applicant_email: 'another@example.com' }))
     .expect(429);
   assert.deepEqual(limited.body, {

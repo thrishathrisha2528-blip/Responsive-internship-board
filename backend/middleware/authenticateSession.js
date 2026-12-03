@@ -11,7 +11,7 @@ async function authenticateSession(request, response, next) {
 
     const tokenHash = hashSessionToken(token);
     const result = await database.query(`
-      SELECT users.id, users.name, users.email
+      SELECT users.id, users.name, users.email, auth_sessions.expires_at
       FROM auth_sessions
       JOIN users ON users.id = auth_sessions.user_id
       WHERE auth_sessions.token_hash = $1 AND auth_sessions.expires_at > $2
@@ -24,6 +24,8 @@ async function authenticateSession(request, response, next) {
     }
 
     request.authenticatedUser = session;
+    request.authenticatedSessionToken = token;
+    request.authenticatedSessionExpiresAt = Number(session.expires_at);
     next();
   } catch (error) {
     next(error);

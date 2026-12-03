@@ -1,7 +1,9 @@
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const { createApplication } = require('../controllers/applicationController');
+const { authenticateSession } = require('../middleware/authenticateSession');
 const { validateApplicationRequest } = require('../middleware/validateRequest');
+const logger = require('../logger');
 
 function createApplicationRateLimiter({ limit, windowMs } = {}) {
   const maximum = limit === undefined
@@ -21,6 +23,10 @@ function createApplicationRateLimiter({ limit, windowMs } = {}) {
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     handler(request, response) {
+      logger.warn('application.submission.failed', {
+        stage: 'rate_limit',
+        statusCode: 429
+      });
       response.status(429).json({
         status: 'error',
         message: 'Too many applications submitted. Please try again later.'
@@ -34,6 +40,7 @@ function createApplicationRouter(rateLimitOptions) {
   router.post(
     '/',
     createApplicationRateLimiter(rateLimitOptions),
+    authenticateSession,
     validateApplicationRequest,
     createApplication
   );

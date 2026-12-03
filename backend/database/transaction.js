@@ -1,4 +1,5 @@
 const pool = require('./connection');
+const logger = require('../logger');
 
 async function withTransaction(callback) {
   const client = await pool.connect();
@@ -11,7 +12,10 @@ async function withTransaction(callback) {
     try {
       await client.query('ROLLBACK');
     } catch (rollbackError) {
-      console.error(`PostgreSQL rollback failed (${rollbackError.code || rollbackError.name})`);
+      logger.error('database.transaction.rollback_failed', {
+        errorName: rollbackError.name || 'Error',
+        errorCode: rollbackError.code
+      });
     }
     throw error;
   } finally {
